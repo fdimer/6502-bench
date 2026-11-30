@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SYM-1 Bench</title>
+<title>Acorn Atom Bench</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -298,31 +298,23 @@ table.mem td.b.mw { box-shadow: inset 0 0 0 1.5px var(--warn); }
 .mm-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 12px; color: var(--muted); }
 .mm-legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .mm-legend i { width: 12px; height: 12px; border-radius: 2px; border: 1px solid var(--line); display: inline-block; }
-/* SYM-1: LED display, keypad, terminal */
+/* Acorn Atom: screen, keyboard */
 #pScreen .row, #pScreen .msg, #pScreen .hint { max-width: 860px; margin-left: auto; margin-right: auto; }
-.symboard { max-width: 860px; margin: 0 auto 10px; display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; padding: 14px; background: #1d3b2a; border-radius: 8px; border: 1px solid #10261a; }
-.symleft { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
-.symdisp { display: flex; gap: 4px; padding: 12px 14px; background: #1a0606; border-radius: 6px; border: 2px solid #050101; box-shadow: inset 0 0 12px #000; justify-content: center; }
-.symdisp .dig { width: 15%; max-width: 64px; height: auto; }
-.symdisp .dig path, .symdisp .dig circle { fill: #ff2a1a; opacity: 0.12; transition: none; }
-.symdisp .dig .on { filter: drop-shadow(0 0 3px rgba(255, 60, 30, 0.8)); }
-.symbtns { margin: 0 !important; }
-.symbtns, .symbtns .inline { color: #e7efe9; }
-.symkp { flex: 0 1 300px; min-width: 220px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 10px; background: #0d0d0d; border-radius: 6px; outline: none; border: 2px solid #0d0d0d; }
-.symkp:focus { border-color: var(--sel); }
-.symkp .sk { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 44px; padding: 2px 1px; border: 0; border-radius: 6px; background: #f4f1e6; color: #111; font-weight: 700; font-size: clamp(11px, 2.2vw, 15px); line-height: 1.05; box-shadow: 0 2px 0 #777; cursor: pointer; touch-action: manipulation; font-family: var(--font-sans, inherit); min-width: 0; }
-.symkp .sk small { font-size: clamp(7px, 1.3vw, 9.5px); font-weight: 600; letter-spacing: 0.02em; padding: 0 3px; margin-bottom: 3px; border-bottom: 1px solid #555; white-space: nowrap; }
-.symkp .sk.hex small { background: #d8d0b8; border-radius: 2px; border: 0; }
-.symkp .sk.hw { background: #fbfaf5; }
-.symkp .sk.down { transform: translateY(2px); box-shadow: 0 0 0 #777; background: var(--sel); color: #fff; }
-.symterm-bar .lbl, .a2tape .lbl { font-size: 12.5px; }
-.syterminfo, .a2tinfo { font-size: 11.5px; color: var(--muted); }
-.symterm { max-width: 860px; margin: 6px auto; height: 24.5em; overflow: auto; padding: 8px 10px; background: #0b130e; color: #8fe6a0; border-radius: 6px; border: 2px solid #33443a; font-size: 12.5px; line-height: 1.25; white-space: pre; outline: none; cursor: text; }
-.symterm:focus { border-color: var(--sel); }
-.symterm .cur { background: #8fe6a0; color: #0b130e; }
-.symterm:not(:focus) .cur { background: transparent; color: inherit; outline: 1px solid #8fe6a0; }
+.atscreen { max-width: 860px; margin: 0 auto 10px; background: #111; border-radius: 8px; padding: 10px; border: 1px solid #000; }
+.atscreen canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; aspect-ratio: 4 / 3; outline: none; border: 2px solid #111; border-radius: 4px; }
+.atscreen canvas:focus { border-color: var(--sel); }
+.atbtns { margin-top: 0 !important; }
+.atkb { max-width: 860px; margin: 0 auto 10px; display: flex; flex-direction: column; gap: 4px; padding: 10px; background: #2b2b2b; border-radius: 8px; border: 1px solid #111; user-select: none; }
+.atkb .krow { display: flex; gap: 4px; }
+.atkb .krow:nth-child(2) { padding-left: 2.5%; } .atkb .krow:nth-child(3) { padding-left: 0; } .atkb .krow:nth-child(5) { justify-content: center; }
+.atkb .ak { flex: 1 1 0; min-width: 0; min-height: 34px; border: 0; border-radius: 4px; background: #f2efe6; color: #111; font-weight: 700; font-size: clamp(8px, 1.6vw, 12.5px); line-height: 1.05; box-shadow: 0 2px 0 #777; cursor: pointer; touch-action: manipulation; padding: 2px 1px; font-family: var(--font-sans, inherit); white-space: pre-line; }
+.atkb .ak.fn { background: #c9c2ae; font-size: clamp(7px, 1.25vw, 10.5px); }
+.atkb .ak.brk { background: #c7332c; color: #fff; }
+.atkb .ak.down, .atkb .ak.lock { transform: translateY(2px); box-shadow: 0 0 0 #777; background: var(--sel); color: #fff; }
+.a2tape .lbl, #pScreen .row .lbl { font-size: 12.5px; }
+.a2tinfo, .atram { font-size: 11.5px; color: var(--muted); }
 .a2paste { flex: 1; min-width: 200px; font-size: 12.5px; padding: 5px 7px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--ink); resize: vertical; min-height: 0; height: 3.4em; }
-.ptsockets.sysockets { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ptsockets.atsockets { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .toprows { display: flex; flex-direction: column; gap: 14px; margin-bottom: 14px; }
 .ptromlist { font-size: 12px; color: var(--muted); margin-top: 6px; }
 .ptsockets { max-width: 860px; margin: 10px auto 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
@@ -402,7 +394,7 @@ table.mem td.b.mw { box-shadow: inset 0 0 0 1.5px var(--warn); }
 
 <div class="wrap">
   <header class="top">
-    <h1>SYM-1 <span>on 6502 Bench · Synertek Systems single board computer</span></h1>
+    <h1>Acorn Atom <span>on 6502 Bench · issue 3 board, colour board</span></h1>
     <div id="status" class="status">Ready</div>
     <div class="counters">
       <span>Cycles <b id="cntT">0</b></span>
@@ -432,56 +424,44 @@ table.mem td.b.mw { box-shadow: inset 0 0 0 1.5px var(--warn); }
 
   <div class="toprows">
       <section class="panel" id="pScreen">
-        <h2>SYM-1 <span class="aside" id="syInfo"></span></h2>
-        <div class="symboard">
-          <div class="symleft">
-            <div class="symdisp" id="syDisp" role="img" aria-label="Six-digit LED display"></div>
-            <div class="row symbtns">
-              <button id="syLoadRom" class="primary" type="button" title="Choose the folder that holds your SYM-1 ROM files: SUPERMON (a 4K ROM for socket P0 at 8000h) and any others (RAE, BASIC…). They are recognised by their contents, or placed by the address in their names (for example RAE1_B000.BIN).">Load ROM folder…</button><button id="syLoadFiles" type="button" title="Choose the ROM files themselves: select them all at once (Ctrl-A or Cmd-A in the file box). Use this if your browser will not let you pick a folder, or on an iPad or a phone.">ROM files…</button><input type="file" id="syRomDir" webkitdirectory multiple hidden><input type="file" id="syRomFile" multiple hidden><input type="file" id="sySockFile" hidden>
-              <button id="syRestart" type="button" title="Switch the SYM-1 off and on: RAM and System RAM are cleared and SUPERMON starts from cold">Power on / restart</button>
-              <label class="inline" for="syRam" title="On-board RAM: one to four pairs of 2114s (1K comes fitted)">RAM <select id="syRam"><option value="1">1K</option><option value="2">2K</option><option value="3">3K</option><option value="4" selected>4K</option></select></label>
-              <label class="inline" for="sySound" title="The speaker, on output 6 of the 74145 at U37: SUPERMON beeps on every key"><input type="checkbox" id="sySound" checked> Sound</label>
-            </div>
-          </div>
-          <div class="symkp" id="syKp" tabindex="0" aria-label="SYM-1 keypad: click the keys, or click here and type"></div>
+        <h2>Acorn Atom <span class="aside" id="atInfo"></span></h2>
+        <div class="atscreen" id="atScreenWrap"><canvas id="atScreen" width="320" height="240" tabindex="0" aria-label="The Atom's screen: click it and type"></canvas></div>
+        <div class="row atbtns">
+          <button id="atLoadRom" class="primary" type="button" title="Choose the folder that holds your Atom ROM files: abasic.ic20 (BASIC and the operating system, 8K, or the two 4K halves) and any others (afloat, the Toolbox…). They are recognised by their contents, or placed by their names.">Load ROM folder…</button><button id="atLoadFiles" type="button" title="Choose the ROM files themselves: select them all at once (Ctrl-A or Cmd-A in the file box). Use this if your browser will not let you pick a folder, or on an iPad or a phone.">ROM files…</button><input type="file" id="atRomDir" webkitdirectory multiple hidden><input type="file" id="atRomFile" multiple hidden><input type="file" id="atSockFile" hidden>
+          <button id="atRestart" type="button" title="Switch the Atom off and on: RAM is cleared and the operating system starts from cold">Power on / restart</button>
+          <button id="atBreak" type="button" title="The BREAK key: resets the 6502, the 8255 and the VIA; your program stays in memory (OLD brings a BASIC program back)">BREAK</button>
+          <label class="inline" for="atSound" title="The loudspeaker, on PC2 of the 8255"><input type="checkbox" id="atSound" checked> Sound</label>
         </div>
-        <div class="row symterm-bar">
-          <b class="lbl">Terminal</b>
-          <label class="inline" for="syLink" title="What the terminal talks to: the emulated SYM-1's CRT port, or a real SYM-1 on one of this computer's serial ports (Chrome and Edge)">to <select id="syLink"><option value="emu" selected>the emulated SYM-1</option><option value="real">a real SYM-1 (serial port)</option></select></label>
-          <label class="inline" for="syBaud">baud <select id="syBaud"><option>110</option><option>300</option><option>600</option><option>1200</option><option>2400</option><option selected>4800</option></select></label>
-          <label class="inline" title="Send letters as capitals, as the terminals of the time did: SUPERMON's commands are upper case"><input type="checkbox" id="syCaps" checked> Capitals</label>
-          <button id="syConnect" type="button" hidden>Connect…</button>
-          <button id="syClear" type="button">Clear</button>
-          <span class="mono syterminfo" id="syTermInfo"></span>
-        </div>
-        <pre class="symterm mono" id="syTerm" tabindex="0" aria-label="Terminal: click it and type"></pre>
+        <div class="atkb" id="atKb" aria-label="The Atom's keyboard: click the keys"></div>
         <div class="row">
-          <textarea id="syPaste" class="mono a2paste" rows="2" spellcheck="false" placeholder="Text to send through the terminal: monitor commands, a program in hex…"></textarea>
-          <button id="sySend" type="button" title="Sends the text through the terminal, one character at a time as SUPERMON asks for each">Send</button>
+          <textarea id="atPaste" class="mono a2paste" rows="2" spellcheck="false" placeholder="Text to type on the Atom's keyboard: a BASIC listing, commands…"></textarea>
+          <button id="atType" type="button" title="Types the text on the Atom's keyboard, a key at a time, at the speed the Atom reads them">Type it</button>
         </div>
         <div class="row">
-          <button id="syBinIn" type="button">Load binary file…</button><input type="file" id="syBinFile" hidden>
-          <label class="inline" for="syBinAddr">at <input id="syBinAddr" type="text" class="mono" value="0200" size="5" maxlength="4"></label>
-          <button id="syListing" type="button">Listing (.txt)</button>
+          <b class="lbl">Fitted</b>
+          <label class="inline" for="atText" title="The lower text space at 2800h: up to five pairs of 2114s (IC10-IC19), where BASIC programs go">lower text <select id="atText"><option value="0">none</option><option value="1">1K</option><option value="2">2K</option><option value="3">3K</option><option value="4">4K</option><option value="5" selected>5K</option></select></label>
+          <label class="inline" for="atVideo" title="The video RAM at 8000h: 1K comes fitted (IC42, IC43); 2K, 3K or 6K for the larger graphics modes">video <select id="atVideo"><option value="1">1K</option><option value="2">2K</option><option value="3">3K</option><option value="6" selected>6K</option></select></label>
+          <label class="inline" title="The 6522 VIA (IC1) at B800h: the printer port and a timer"><input type="checkbox" id="atVia" checked> VIA</label>
+          <label class="inline" title="The Atom Colour Board: colour from the 6847, and its 50 Hz converter (312-line frames instead of 262)"><input type="checkbox" id="atColour" checked> colour board</label>
+          <label class="inline" for="atPal" title="How the picture is shown: the colour board's RGB output (as on a Microvitec Cub), or its PAL output on a colour TV">picture <select id="atPal"><option value="rgb" selected>RGB monitor</option><option value="pal">colour TV</option></select></label>
+          <span class="mono atram" id="atRamInfo"></span>
+        </div>
+        <div class="row">
+          <button id="atBinIn" type="button">Load binary file…</button><input type="file" id="atBinFile" hidden>
+          <label class="inline" for="atBinAddr">at <input id="atBinAddr" type="text" class="mono" value="2900" size="5" maxlength="4"></label>
+          <button id="atListing" type="button">Listing (.txt)</button>
+          <button id="atShot" type="button" title="Saves the screen as a PNG picture">Screen picture</button>
         </div>
         <div class="row a2tape">
           <b class="lbl">Cassette</b>
-          <button id="syTapeIn" type="button" title="A recording of a SYM-1 tape, in either format (WAV, MP3 or any audio file your browser can decode); it goes into the deck ready to play">Load tape…</button><input type="file" id="syTapeFile" accept="audio/*,.wav" hidden>
-          <button id="syTapeBin" type="button" title="Makes a tape in SUPERMON's high-speed format from a binary file, with ID 01, to be read with L2 01">Tape from binary…</button><input type="file" id="syTapeBinFile" hidden>
-          <button id="syPlay" type="button">Play</button>
-          <button id="syRec" type="button" title="Records the cassette output (output 7 of U37) as a WAV file, for S1 or S2">Record</button>
-          <span class="mono a2tinfo" id="syTapeInfo">no tape</span>
+          <button id="atTapeIn" type="button" title="A recording of an Atom tape (WAV, MP3 or any audio file your browser can decode); it goes into the deck ready to play">Load tape…</button><input type="file" id="atTapeFile" accept="audio/*,.wav" hidden>
+          <button id="atPlay" type="button">Play</button>
+          <button id="atRec" type="button" title="Records the cassette output as a WAV file, for SAVE and *SAVE">Record</button>
+          <span class="mono a2tinfo" id="atTapeInfo">no tape</span>
         </div>
-        <div class="row">
-          <b class="lbl">Jumpers</b>
-          <label class="inline" title="Jumper MM: VIA 3 PA0 write protects System RAM (fitted as delivered; SUPERMON unprotects it when it needs to write)"><input type="checkbox" id="syJMM" checked> MM</label>
-          <label class="inline" title="Jumpers W24 and X25: VIA 3 PA4 and PA5 turn DEBUG on and off, so programs can (Reference Manual 9.6; not fitted as delivered)"><input type="checkbox" id="syJWX"> W24 X25</label>
-          <label class="inline" title="Jumpers JJ, KK and LL: VIA 3 PA1-PA3 write protect the second, third and fourth 1K of RAM"><input type="checkbox" id="syJWP"> JJ KK LL</label>
-          <label class="inline" title="A 6522 in socket U28 (VIA 2, A800h): the user's own, empty as delivered"><input type="checkbox" id="syVia2"> VIA 2 (U28)</label>
-        </div>
-        <div class="msg" id="syMsg"></div>
-        <div class="ptsockets sysockets" id="sySockets" aria-label="ROM sockets"></div>
-        <p class="hint">The keypad is the SYM-1's own: click a key, or click the keypad and type (0–9 and A–F, Enter for CR, minus, the right arrow for →, Shift for SHIFT, and G, R, M, L and S for GO, REG, MEM, LD 2 and SAV 2). Hold SHIFT and press a key for its upper legend. RST resets the board; DEBUG ON makes every instruction outside SUPERMON stop with an NMI, so each GO runs one instruction. After RST, SUPERMON beeps and waits: press a key to use the keypad, or type Q in the terminal to log on to it (SUPERMON measures the baud rate from the Q). The terminal is the SYM-1's CRT port (RS-232 on connector T): type into it, or paste text and Send. With a real SYM-1 wired to a serial port of this computer (a USB serial adapter wired to the terminal connector T: pin 2 RS-232 in, pin 3 RS-232 out, pin 1 ground), choose "a real SYM-1" and Connect: the terminal then talks to your board at the baud rate chosen (Chrome or Edge). The cassette plays a recording into the cassette input (VIA 1 PB6): type L1 or L2 and the ID, then Play. Record catches the cassette output while you S1 or S2 and gives it to you as a WAV file. Load ROM folder recognises SUPERMON 1.1 and the RAE ROMs by their contents; other ROMs go where their file names say (…_C000.BIN). Click a socket to fit a ROM of your own there. The ROMs are not included; your browser keeps them once loaded.</p>
+        <div class="msg" id="atMsg"></div>
+        <div class="ptsockets atsockets" id="atSockets" aria-label="ROM sockets"></div>
+        <p class="hint">Click the screen and type: letters, digits and punctuation go to the Atom as its own keys (with its SHIFT where the Atom needs it, so " is SHIFT 2 as on the Atom). Enter is RETURN, Backspace DEL, Esc ESC, Tab COPY, Caps Lock LOCK, Ctrl CTRL, the arrows the cursor keys (↔ and ↕, with SHIFT for left and up), Alt REPT and F12 BREAK. The keys under the screen are the Atom's own: click them, or hold one down. Type it types a listing for you at the Atom's pace. The cassette plays a recording into the cassette input: type LOAD "NAME" (or *LOAD), press Play, then a key when PLAY TAPE appears. Record catches the cassette output while you SAVE "NAME" and gives it to you as a WAV file. Load ROM folder recognises abasic.ic20, afloat.ic21 and the Program Power Toolbox by their contents. The ROMs are not included; your browser keeps them once loaded.</p>
       </section>
 
       <section class="panel" id="pMemChips">
@@ -495,8 +475,8 @@ table.mem td.b.mw { box-shadow: inset 0 0 0 1.5px var(--warn); }
             <div class="row mcbtns"><button id="mcClear" type="button">Clear this chip's faults</button><button id="mcClearAll" type="button">Clear all faults</button></div>
           </figure>
         </div>
-        <p class="hint">Every memory chip on the board, from Peck's SYM-1 Hardware Theory of Operations: the 2114 static RAMs in pairs, one pair for each 1K (U12 and U13 at 0000h hold bits 0–3 and 4–7; U14/U15, U16/U17 and U18/U19 are the three sockets for more), and the four ROM sockets P0–P3 (U20–U23). A tile's dot lights while its chip is being accessed. Click a tile to see that chip's pins, which follow the bus on every clock.</p>
-        <p class="hint">To simulate a fault, click a pin for its menu. A pin on a line shared with other chips gets a tick box: without it, the buttons hold the whole line high or low, and every pin on that line, on every chip, sees the level; with it ("Disconnected from the line"), the fault is on this chip's pin alone. A pin with a line of its own has the plain choices: Disconnected (an input then floats high), High or Low. An address pin fault makes the chip use the wrong cell; a data pin fault changes that bit on reads and writes; a 2114's CS' held high takes it out of circuit (its four bits read 1); a ROM's chip select held high switches it off. A fault in the first 1K (U12, U13) is soon fatal: SUPERMON's zero page and the stack are there. Faults are listed in the Debug pane and stay until cleared there, here, or by Master reset.</p>
+        <p class="hint">Every memory chip on the board, from the Atom's circuit diagram: the 2114 static RAMs in pairs, one pair for each 1K (the even-numbered chip holds bits 0–3, the odd one bits 4–7): block zero (IC51, IC52), the lower text space from 2800h (IC10–IC19) and the video RAM from 8000h (IC42/IC43 fitted, then IC40/41 down to IC32/33); and the ROMs: IC20 (BASIC at C000h and the operating system at F000h), IC21 (floating point, D000h) and IC24 (the utility socket, A000h). Only the chips fitted are shown. A tile's dot lights while its chip is being accessed. Click a tile to see that chip's pins, which follow the bus on every clock.</p>
+        <p class="hint">To simulate a fault, click a pin for its menu. A pin on a line shared with other chips gets a tick box: without it, the buttons hold the whole line high or low, and every pin on that line, on every chip, sees the level; with it ("Disconnected from the line"), the fault is on this chip's pin alone. A pin with a line of its own has the plain choices: Disconnected (an input then floats high), High or Low. An address pin fault makes the chip use the wrong cell; a data pin fault changes that bit on reads and writes; a 2114's CS' held high takes it out of circuit (its four bits read 1); a ROM's chip select held high switches it off. A fault in block zero (IC51, IC52) is soon fatal: the operating system's zero page, the stack and its vectors are there. One in the video RAM shows on the screen, because the 6847 reads the same chips. Faults are listed in the Debug pane and stay until cleared there, here, or by Master reset.</p>
       </section>
   </div>
   <div class="grid">
@@ -512,7 +492,7 @@ table.mem td.b.mw { box-shadow: inset 0 0 0 1.5px var(--warn); }
           <dt>Address bus</dt><dd id="brAddr">–</dd>
           <dt>Data bus</dt><dd id="brData">–</dd>
         </dl>
-        <p class="hint">Clicking φ0 pulses one clock; right-click it for its fault menu. Every other ringed pin opens the fault menu: each of the 6502's pins (U5) is treated as a line of its own. A pin can be disconnected (it then floats high) or held high or low. Faults are listed in the Debug pane and stay until cleared there, in the Memory chips panel, or by Master reset.</p>
+        <p class="hint">Clicking φ0 pulses one clock; right-click it for its fault menu. Every other ringed pin opens the fault menu: each of the 6502's pins (IC22) is treated as a line of its own. A pin can be disconnected (it then floats high) or held high or low. Faults are listed in the Debug pane and stay until cleared there, in the Memory chips panel, or by Master reset.</p>
       </section>
 
       <section class="panel">
@@ -523,7 +503,7 @@ table.mem td.b.mw { box-shadow: inset 0 0 0 1.5px var(--warn); }
         <textarea id="asmIn" spellcheck="false" aria-label="6502 assembly source"></textarea>
         <textarea id="hexIn" spellcheck="false" aria-label="Hexadecimal machine code" hidden></textarea>
         <div class="row">
-          <label class="inline" for="loadAddr" id="loadAddrWrap" title="Where the code goes in memory: the SYM-1's RAM is 0000h-0FFFh, and 0200h is the usual place for a program">Load at <input id="loadAddr" type="text" class="mono" value="0200" size="5" maxlength="4">h</label>
+          <label class="inline" for="loadAddr" id="loadAddrWrap" title="Where the code goes in memory: the Atom's RAM is 0000h-03FFh, 2800h-3BFFh (BASIC programs start at 2900h) and the video RAM from 8000h; 3A00h keeps clear of a short BASIC program">Load at <input id="loadAddr" type="text" class="mono" value="3A00" size="5" maxlength="4">h</label>
           <label class="inline"><input type="checkbox" id="clearFirst"> Clear RAM first</label>
           <label class="inline"><input type="checkbox" id="resetAfter"> Reset CPU after loading</label>
         </div>
@@ -574,7 +554,7 @@ table.mem td.b.mw { box-shadow: inset 0 0 0 1.5px var(--warn); }
         <div class="mmbands" id="mmBands"></div>
         <div class="mm-legend" id="mmLegend"></div>
         <div class="mm-read" id="mmRead">Point at the bitmap to read a byte; click to show it in Memory.</div>
-        <p class="hint">Every bit of memory is one pixel. Each byte is a row of 8 pixels (bit 7 on the left) and each strip is one 256-byte page, read top to bottom. The bands are the RAM, the 128 bytes of System RAM in the 6532 (SUPERMON's vectors, variables and display buffer) and each ROM that is fitted; the background colour shows what each part is for. The red mark is the program counter and the blue mark the stack pointer.</p>
+        <p class="hint">Every bit of memory is one pixel. Each byte is a row of 8 pixels (bit 7 on the left) and each strip is one 256-byte page, read top to bottom. The bands are block zero, the lower text space (where BASIC programs go, from 2900h), the video RAM (the text screen is its first 512 bytes) and each ROM that is fitted; the background colour shows what each part is for. The red mark is the program counter and the blue mark the stack pointer.</p>
       </section>
     </div>
 
@@ -622,9 +602,9 @@ table.mem td.b.mw { box-shadow: inset 0 0 0 1.5px var(--warn); }
       </section>
 
       <section class="panel" id="pMach">
-        <h2>SYM-1 hardware<button class="fold" type="button" aria-expanded="true" title="Collapse">»</button> <span class="aside">6532 · VIAs · serial · debug</span></h2>
-        <div class="ptstate" id="syState"></div>
-        <p class="hint">The SYM-1's I/O is in three chips. The 6532 RIOT (U27, A400h) runs the keypad and display: port A drives the segments of all six digits through the 7416 at U30 and reads the keypad's seven columns; PB0–PB3 go to the 74145 at U37, whose outputs 0–5 light one digit each, 6 the speaker and 7 the cassette output, and PB0–PB2 with PA7 are the keypad's four rows. PB4 and PB7 are the CRT (RS-232) port and PB5 and PB6 the TTY loop: SUPERMON sends and receives them a bit at a time. Its 128 bytes of RAM (A600h) are System RAM, echoed at F800h–FFFFh, so the 6502's vectors come from there. VIA 1 (U25, A000h) reads the cassette (PB6), runs the tape remote (CB2) and holds the power-on reset (CA2): until SUPERMON writes its PCR, P0 answers at every address outside A000h–A7FFh. VIA 3 (U29, AC00h) write protects System RAM (PA0) and, with jumpers, the RAM above 0400h and the debug switch.</p>
+        <h2>Atom hardware<button class="fold" type="button" aria-expanded="true" title="Collapse">»</button> <span class="aside">8255 · 6847 · VIA · cassette</span></h2>
+        <div class="ptstate" id="atState"></div>
+        <p class="hint">Nearly all of the Atom's I/O goes through the 8255 (IC25, B000h). Port A chooses the keyboard row (PA0–PA3, through the 7445 at IC26) and the 6847's mode (PA4 A/G, PA5–PA7 GM0–GM2); port B reads the keyboard's six columns with CTRL and SHIFT; port C drives the tape output, the 2.4 kHz gate, the loudspeaker and the 6847's CSS (PC0–PC3) and reads the 2.4 kHz tone, the cassette input, REPT and the 6847's field sync (PC4–PC7). The 6847 (IC31) reads the video RAM from 8000h: in its text mode a byte's bit 6 makes a block-graphics character and bit 7 inverts it. The colour board's 50 Hz converter stops the 6847 for 25 lines at each end of a frame, so FS comes 50 times a second instead of 60. The VIA (IC1, B800h) is the printer port.</p>
       </section>
       <section class="panel" id="pSystem" hidden>
         <h2>System <button class="fold" type="button" aria-expanded="true" title="Collapse">»</button><span class="aside">memory map</span></h2>
@@ -674,87 +654,55 @@ table.mem td.b.mw { box-shadow: inset 0 0 0 1.5px var(--warn); }
 <script src="src/m6502asm.js"></script>
 <script src="src/memchips.js"></script>
 <script src="src/m6522.js"></script>
-<script src="src/m6532.js"></script>
-<script src="src/sym1.js"></script>
+<script src="src/m8255.js"></script>
+<script src="src/atom.js"></script>
 <script>
 (() => {
 const $ = id => document.getElementById(id);
-const SAMPLE_ASM = `; Sample program: counts on the display.
-; Load it, then on the keypad press  GO 2 0 0 CR
-; (or type  G200  in the terminal). RST stops it.
-; It uses SUPERMON's own routines: SCAND lights the
-; display once from DISBUF (A640h-A645h, left to
-; right), and SEGS (8C29h) holds the segment patterns
-; of the hex digits. SCAND uses X and Y, so the count
-; and the timer are kept in zero page.
-SCAND   = $8906
-DISBUF  = $A640
-SEGS    = $8C29
-ACCESS  = $8B86         ; unprotect System RAM
-TIMER   = $00
-COUNT   = $01
-        .org $0200
-start:  jsr ACCESS
-        ldx #5
-        lda #0
-clr:    sta DISBUF,x
-        dex
-        bpl clr
-        sta COUNT
-loop:   lda COUNT
-        lsr a
-        lsr a
-        lsr a
-        lsr a
-        tax
-        lda SEGS,x
-        sta DISBUF+4    ; high digit
-        lda COUNT
-        and #$0F
-        tax
-        lda SEGS,x
-        sta DISBUF+5    ; low digit
-        lda #80
-        sta TIMER
-show:   jsr SCAND       ; show it for a while
-        dec TIMER
-        bne show
-        inc COUNT
-        jmp loop
+const SAMPLE_ASM = `; Sample program: makes the text screen shimmer.
+; Load it (it goes at 3A00h, in the lower text space),
+; then type  LINK #3A00  at the Atom's > prompt.
+; BREAK stops it.
+; It adds one to every byte of the 512-byte text screen
+; at 8000h, then waits for the 6847's field sync (FS,
+; bit 7 of the 8255's port C at B002h) to go low and
+; high again, so it runs once a frame.
+        .org $3A00
+start:  ldx #0
+loop:   inc $8000,x
+        inc $8100,x
+        inx
+        bne loop
+wait1:  lda $B002       ; FS low: the flyback
+        bmi wait1
+wait2:  lda $B002       ; FS high again
+        bpl wait2
+        jmp start
 `;
-const SAMPLE = `; Sample program: counts on the display. GO 200 CR on the keypad, or G200 in the terminal.
-0200:
-20 86 8B A2 05 A9 00 9D
-40 A6 CA 10 FA 85 01 A5
-01 4A 4A 4A 4A AA BD 29
-8C 8D 44 A6 A5 01 29 0F
-AA BD 29 8C 8D 45 A6 A9
-50 85 00 20 06 89 C6 00
-D0 F9 E6 01 4C 0F 02
+const SAMPLE = `; Sample program: makes the text screen shimmer. Type LINK #3A00 at the Atom's > prompt; BREAK stops it.
+3A00:
+A2 00 FE 00 80 FE 00 81
+E8 D0 F7 AD 02 B0 30 FB
+AD 02 B0 10 FB 4C 00 3A
 `;
-const LS = 'symbench.';
-// ---------- system: the SYM-1 ----------
-const ap = new SymMachine();
+const LS = 'atombench.';
+// ---------- system: the Acorn Atom ----------
+const ap = new AtomMachine();
 const mem = ap.ram;                        // RAM, for the parts of the page that poke memory directly
 let romWrites = 0, ramSize = 0, romStart = 0, ioDefault = 0xFF, lastData = 0xFF;      // the last four belong to the generic bench's hidden System panel
 const openBus = true;
 const ioIn = new Map(), ioOut = new Map(), ioLog = [];
 let lastWrites = new Set();
-const ioBase = 0xA000;
+const ioBase = 0xB000;
 function region(a) {
-  if (a < 0x2000) return a < ap.ramKB * 1024 ? 'ram' : 'none';
-  if (a >= 0xA000 && a < 0xA800) return (a & 0x600) === 0x600 ? 'ram' : 'io';
-  if (a >= 0xA800 && a < 0xB000) return a & 0x400 || ap.via2Fitted ? 'io' : 'none';
-  if (a >= 0xF800 && ap.jumpers.U22) return 'ram';
-  return ap.socketAt(a) ? 'rom' : 'none';
+  const k = ap.ramBank(a); if (k >= 0) return ap.pairFitted(k) ? 'ram' : 'none';
+  if (a >= 0xB000 && a < 0xC000) return a < 0xB400 || (a >= 0xB800 && a < 0xBC00 && ap.cfg.via) ? 'io' : 'none';
+  return ap.romAt(a) ? 'rom' : 'none';
 }
-const SY_VIA_REGS = ['ORB/IRB', 'ORA/IRA', 'DDRB', 'DDRA', 'T1C-L', 'T1C-H', 'T1L-L', 'T1L-H', 'T2C-L', 'T2C-H', 'SR', 'ACR', 'PCR', 'IFR', 'IER', 'ORA (no handshake)'];
+const AT_VIA_REGS = ['ORB/IRB', 'ORA/IRA', 'DDRB', 'DDRA', 'T1C-L', 'T1C-H', 'T1L-L', 'T1L-H', 'T2C-L', 'T2C-H', 'SR', 'ACR', 'PCR', 'IFR', 'IER', 'ORA (no handshake)'];
 const ioName = a => {
-  if (a >= 0xA000 && a < 0xA400) return 'VIA 1 ' + SY_VIA_REGS[a & 15] + ' (U25: tape, power-on reset)';
-  if (a >= 0xA400 && a < 0xA600) { if (!(a & 4)) return '6532 ' + ['port A (keypad columns, segments)', 'DDRA', 'port B (digit select, serial)', 'DDRB'][a & 3]; return '6532 ' + (a & 0x10 ? 'timer ÷' + [1, 8, 64, 1024][a & 3] : a & 1 ? 'interrupt flags / edge detect' : 'timer / edge detect'); }
-  if (a >= 0xA600 && a < 0xA800) return 'System RAM';
-  if (a >= 0xA800 && a < 0xAC00) return 'VIA 2 ' + SY_VIA_REGS[a & 15] + ' (U28)';
-  if (a >= 0xAC00 && a < 0xB000) return 'VIA 3 ' + SY_VIA_REGS[a & 15] + ' (U29: write protect, debug, user port)';
+  if (a >= 0xB000 && a < 0xB400) return '8255 ' + ['port A (keyboard row, 6847 mode)', 'port B (keyboard columns, CTRL, SHIFT)', 'port C (cassette, speaker, CSS; 2.4 kHz, REPT, FS)', 'control'][a & 3];
+  if (a >= 0xB800 && a < 0xBC00) return 'VIA ' + AT_VIA_REGS[a & 15] + ' (IC1: printer port)';
   return '';
 };
 const bus = {   // the panes' view of memory (the CPU itself uses ap.bus)
@@ -762,10 +710,12 @@ const bus = {   // the panes' view of memory (the CPU itself uses ap.bus)
   write: (a, v) => { disDirty = true; ap.write(a & 0xFFFF, v & 0xFF); }
 };
 { const or = ap.read.bind(ap), ow = ap.write.bind(ap);
-  // the keypad and display ports (A400h-A403h) are used thousands of times a second: only the other accesses are logged
-  const quiet = a => a >= 0xA400 && a < 0xA600 && !(a & 0x1C);
-  ap.read = a => { const v = or(a); if (a >= 0xA000 && a < 0xB000 && !quiet(a) && (a & 0x600) !== 0x600) { ioLog.push({ dir: 'RD', a, v, t: tTotal }); trimLog(); } return v; };
-  ap.write = (a, v) => { if (a < 0x2000) disDirty = true; else if (a >= 0xA000 && a < 0xB000 && (a & 0x600) !== 0x600) { ioOut.set(a, v); if (!quiet(a)) { ioLog.push({ dir: 'WR', a, v, t: tTotal }); trimLog(); } } else if (a >= 0x8000 && region(a) === 'rom') romWrites++; ow(a, v); };
+  // the keyboard and FS port (B000h-B002h) is read thousands of times a second: only the VIA and writes to the
+  // control register are logged
+  const quiet = a => a >= 0xB000 && a < 0xB400 && (a & 3) !== 3;
+  const isIo = a => a >= 0xB000 && a < 0xC000;
+  ap.read = a => { const v = or(a); if (isIo(a) && !quiet(a)) { ioLog.push({ dir: 'RD', a, v, t: tTotal }); trimLog(); } return v; };
+  ap.write = (a, v) => { if (isIo(a)) { ioOut.set(a, v); if (!quiet(a)) { ioLog.push({ dir: 'WR', a, v, t: tTotal }); trimLog(); } } else if (region(a) === 'ram') disDirty = true; else if (region(a) === 'rom') romWrites++; ow(a, v); };
 }
 function trimLog() { if (ioLog.length > 60) ioLog.splice(0, ioLog.length - 60); }
 const cpu = ap.cpu;
@@ -977,9 +927,9 @@ function frame(now) {
     requestAnimationFrame(frame);
     return;
   }
-  // full speed, or real time: as many cycles as the SYM-1's 1 MHz clock makes in the time since the last frame
+  // full speed, or real time: as many cycles as the Atom's 1 MHz clock makes in the time since the last frame
   const t0 = performance.now(), real = runRate === 'real';
-  if (real) { acc += dt * SYM.CPU_HZ / 1000; if (acc > SYM.CPU_HZ / 5) acc = SYM.CPU_HZ / 5; }
+  if (real) { acc += dt * ATOM.CPU_HZ / 1000; if (acc > ATOM.CPU_HZ / 5) acc = ATOM.CPU_HZ / 5; }
   const budget = real ? acc : Infinity; let spent = 0;
   let last = null, stall = null;
   while (performance.now() - t0 < 12 && spent < budget) {
@@ -1037,7 +987,7 @@ let disStart = 0, memFrom = 0;
 function regsView() { return midInstruction() && pre ? pre : cpu; }
 function pinValue(name) {
   const T = curT;
-  { const zf = ap.chipById['U5'].f; if (name in zf) return zf[name]; }
+  { const zf = ap.chipById['IC22'].f; if (name in zf) return zf[name]; }
   switch (name) {
     case 'VCC': return 'p';
     case 'VSS1': case 'VSS2': return 'g';
@@ -1201,13 +1151,13 @@ function renderMem(focus) {
   }
   const tab = $('mem'); tab.style.top = first * MEM_ROW + 'px'; tab.innerHTML = html;
   if (document.activeElement !== $('memFrom')) $('memFrom').value = h4(Math.floor(view.scrollTop / MEM_ROW) * 16);
-  const parts = ['RAM ' + ap.ramKB + 'K', 'I/O A000h–AFFFh', 'System RAM A600h', 'ROM ' + (ap.sockets.filter(s => s.fitted).map(s => s.name + ' ' + h4(s.addr) + 'h').join(' ') || 'none')];
+  const parts = ['RAM ' + ap.ramKB() + 'K', 'I/O B000h–BBFFh', 'screen 8000h', 'ROM ' + (ap.sockets.filter(s => s.fitted).map(s => s.name).join(' ') || 'none')];
   $('memInfo').textContent = parts.join(' · ') + (romWrites ? ` · last instruction tried to write ROM (ignored)` : '');
 }
 function renderIO() {
-  $('ioInfo').textContent = 'A000h–AFFFh · last value written';
+  $('ioInfo').textContent = 'B000h–BBFFh · last value written';
   const lat = $('latches');
-  if (!ioOut.size) lat.innerHTML = '<div class="empty">No writes to A000h–AFFFh yet.</div>';
+  if (!ioOut.size) lat.innerHTML = '<div class="empty">No writes to B000h–BBFFh yet.</div>';
   else lat.innerHTML = [...ioOut.entries()].sort((a, b) => a[0] - b[0]).map(([a, v]) => {
     let leds = ''; for (let b = 7; b >= 0; b--) leds += `<span class="led${(v >> b) & 1 ? ' on' : ''}" title="bit ${b}"></span>`;
     return `<div class="latch" title="${ioName(a)}"><span>${h4(a)}h</span><span class="leds">${leds}</span><span>${h2(v)}h  ${v.toString(2).padStart(8, '0')}b</span></div>`;
@@ -1358,7 +1308,7 @@ function loadChunks(chunks, note, tail) {
   for (const c of chunks) {
     c.bytes.forEach((v, i) => {
       const a = (c.addr + i) & 0xFFFF; const r = region(a);
-      if (a < ap.ramKB * 1024) ap.ram[a] = v; else outside++;
+      if (r === 'ram') ap.ram[a] = v; else outside++;
     });
     total += c.bytes.length; ranges.push(h4(c.addr) + '–' + h4((c.addr + c.bytes.length - 1) & 0xFFFF));
   }
@@ -1372,7 +1322,7 @@ function loadChunks(chunks, note, tail) {
   }
   ioOut.clear(); ioLog.length = 0;
   msg.className = outside ? 'msg err' : 'msg ok';
-  msg.textContent = (note || '') + `Loaded ${total} byte${total === 1 ? '' : 's'} at ${ranges.join(', ')}.` + (outside ? ` ${outside} byte(s) fall outside the ${ap.ramKB}K of RAM (0000h–${h4(ap.ramKB * 1024 - 1)}h) and were not loaded.` : '') + pcNote + (tail || '');
+  msg.textContent = (note || '') + `Loaded ${total} byte${total === 1 ? '' : 's'} at ${ranges.join(', ')}.` + (outside ? ` ${outside} byte(s) fall outside the Atom's RAM and were not loaded.` : '') + pcNote + (tail || '');
   render();
 }
 let importedName = null;
@@ -1813,9 +1763,9 @@ function masterReset() {
   $('dbgClear').onclick();
   for (const k of Object.keys(pins)) pins[k] = 1;
   cpu.nmiPending = false;
-  ap.ram.fill(0); ap.rom.fill(0); ap.riot.ram.fill(0);
-  for (const s of Object.keys(syRoms)) { delete syRoms[s]; syStore(s); }
-  syFit(); syMsg('');
+  ap.ram.fill(0);
+  for (const s of Object.keys(atRoms)) { delete atRoms[s]; atStore(s); }
+  atFit(); atMsg('');
   resetCPU(true);
   if (typeof disDirty !== 'undefined') disDirty = true;
   setStatus('Master reset: ROMs forgotten (load them again to switch on), RAM cleared; all breakpoints and stops removed; input pins released');
@@ -1829,299 +1779,294 @@ $('btnMaster').onclick = () => {
 };
 dbgFields();
 
-// ---------- SYM-1: display, keypad, terminal, ROMs, programs, hardware panel ----------
-const SY_LS = 'symbench.';
+// ---------- Acorn Atom: screen, keyboard, ROMs, programs, hardware panel ----------
+const AT_LS = 'atombench.';
 const apOn = () => ap.ready();
-const syMsg = (text, cls) => { const m = $('syMsg'); m.className = 'msg' + (cls ? ' ' + cls : ''); m.textContent = text; };
-// ---- the display: six seven-segment digits, lit for the share of the time the scan lights each segment ----
-// segments a-g and the decimal point, as polygons in a 40 x 64 box
-const SY_SEGS = ['M8,3 L32,3 L28,8 L12,8 Z', 'M33,4 L35,30 L30,28 L29,9 Z', 'M35,34 L33,60 L29,55 L30,36 Z', 'M8,61 L32,61 L28,56 L12,56 Z', 'M7,60 L5,34 L10,36 L11,55 Z', 'M5,30 L7,4 L11,9 L10,28 Z', 'M7,32 L12,29 L28,29 L33,32 L28,35 L12,35 Z'];
-let syDispEls = [], syLastF = null, syLastCt = -1; const syGlow = new Float32Array(48);
-function syBuildDisp() {
-  let h = '';
-  for (let d = 0; d < 6; d++) h += `<svg viewBox="0 0 44 66" class="dig" aria-hidden="true">${SY_SEGS.map((p, k) => `<path d="${p}" data-s="${d * 8 + k}"/>`).join('')}<circle cx="40" cy="61" r="2.6" data-s="${d * 8 + 7}"/></svg>`;
-  $('syDisp').innerHTML = h; syDispEls = [...$('syDisp').querySelectorAll('[data-s]')].sort((a, b) => a.dataset.s - b.dataset.s);
-}
-function syDrawDisp() {
-  if (ap.ct !== syLastCt) { syLastF = ap.displayFrame(); syLastCt = ap.ct; }
-  const f = syLastF || new Float32Array(48); let max = 0; for (const v of f) max = Math.max(max, v);
-  // each segment's share of the scan, smoothed over a few frames as the eye does; a segment lit for most of its
-  // digit's time shows at full brightness
-  for (let i = 0; i < 48; i++) {
-    const b = max > 0.005 ? Math.min(1, f[i] / max) : 0; syGlow[i] += (b - syGlow[i]) * (running ? 0.45 : 1);
-    const v = Math.min(1, syGlow[i] * 1.6); syDispEls[i].style.opacity = (0.12 + 0.88 * v).toFixed(2); syDispEls[i].classList.toggle('on', v > 0.5);
+const atMsg = (text, cls) => { const m = $('atMsg'); m.className = 'msg' + (cls ? ' ' + cls : ''); m.textContent = text; };
+// ---- the screen: the 6847's 256 x 192 picture inside its border, redrawn each time a frame is ready ----
+const atCv = $('atScreen'), atCx = atCv.getContext('2d'), atImg = atCx.createImageData(320, 240);
+let atPalName = 'rgb', atLastFrames = -1;
+function atPalette() { return ap.cfg.colour ? VDG_PALETTES[atPalName] : VDG_PALETTES.mono; }
+function atDraw(force) {
+  if (!force && ap.frames === atLastFrames && !ap.frameReady) return;
+  atLastFrames = ap.frames; ap.frameReady = false;
+  if (!apOn()) { atCx.fillStyle = '#000'; atCx.fillRect(0, 0, 320, 240); return; }
+  if (!running || force) ap.renderFrame();
+  const P = atPalette(), D = atImg.data, F = ap.frame, b = P[ap.border];
+  for (let y = 0; y < 240; y++) for (let x = 0; x < 320; x++) {
+    const i = (y * 320 + x) * 4, iy = y - 24, ix = x - 32;
+    const c = iy >= 0 && iy < 192 && ix >= 0 && ix < 256 ? P[F[iy * 256 + ix]] : b;
+    D[i] = c[0]; D[i + 1] = c[1]; D[i + 2] = c[2]; D[i + 3] = 255;
   }
-  $('syInfo').textContent = apOn() ? `${ap.debug ? 'DEBUG ON · ' : ''}${ap.ramKB}K RAM · ${ap.sockets.filter(s => s.fitted).map(s => s.name).join(' ')}` : 'no ROM';
+  atCx.putImageData(atImg, 0, 0);
 }
-syBuildDisp();
-// ---- the keypad ----
-const syHeld = new Map();      // key -> what pressed it (a pointer or a PC key), so a key is released once
-function syKeyDown(k, who) {
-  if (!apOn()) { syNoRom(); return; }
-  syAudioStart();
-  if (syHeld.has(k)) return; syHeld.set(k, who);
-  if (k === 'RST') { if (running) stopRun(); ap.keyDown('RST'); resetCPU(true); setStatus('RST: the 6502, the VIAs and the 6532 are reset; SUPERMON starts from the reset vector'); startRun(); }
-  else ap.keyDown(k);
-  if (!running) startRun();
-  sySyncKeys();
+// ---- keys: the PC keyboard, the keys under the screen, and typed text ----
+// The Atom's shifted characters: SHIFT and the key they are on
+const AT_SHIFTED = { '!': '1', '"': '2', '#': '3', '$': '4', '%': '5', '&': '6', "'": '7', '(': '8', ')': '9', '=': '-', '*': ':', '+': ';', '<': ',', '>': '.', '?': '/' };
+const AT_PLAIN = new Set('0123456789-:;,./@\\[]'.split(''));
+const AT_PCCODES = { Enter: 'RETURN', NumpadEnter: 'RETURN', Backspace: 'DEL', Escape: 'ESC', Tab: 'COPY', CapsLock: 'LOCK', ControlLeft: 'CTRL', ControlRight: 'CTRL', AltLeft: 'REPT', AltRight: 'REPT', F12: 'BREAK' };
+const AT_ARROWS = { ArrowRight: ['↔', false], ArrowLeft: ['↔', true], ArrowDown: ['↕', false], ArrowUp: ['↕', true] };
+// a character to [Atom key, SHIFT needed?]; null if the Atom has no key for it
+function atCharKey(ch) {
+  if (ch === ' ') return ['SPACE', false];
+  if (ch === '\r' || ch === '\n') return ['RETURN', false];
+  if (ch === '^') return ['↑', false];
+  const u = ch.toUpperCase();
+  if (/^[A-Z]$/.test(u)) return [u, false];
+  if (AT_PLAIN.has(ch)) return [ch, false];
+  if (AT_SHIFTED[ch]) return [AT_SHIFTED[ch], true];
+  return null;
 }
-function syKeyUp(k) { if (!syHeld.has(k)) return; syHeld.delete(k); ap.keyUp(k); sySyncKeys(); }
-function sySyncKeys() { for (const b of document.querySelectorAll('#syKp button')) b.classList.toggle('down', syHeld.has(b.dataset.k)); }
-function syRenderKp() {
+const atHeld = new Map();          // what holds each key: a PC key code or the pointer -> { k, sh }
+let atPhysShift = false, atLatch = new Set();      // SHIFT held on the PC; SHIFT, CTRL or REPT clicked on screen (until the next key)
+function atSync() {
+  const want = new Set(); let sh = null;
+  for (const { k, sh: s } of atHeld.values()) { want.add(k); if (s === true) sh = true; else if (s === false && sh === null) sh = false; }
+  for (const k of atLatch) want.add(k);
+  const shift = sh !== null ? sh : atPhysShift || atLatch.has('SHIFT');
+  if (shift) want.add('SHIFT'); else want.delete('SHIFT');
+  for (const k of [...ap.keysDown]) if (!want.has(k)) ap.keyUp(k);
+  for (const k of want) if (!ap.keysDown.has(k)) ap.keyDown(k);
+  for (const b of document.querySelectorAll('#atKb .ak')) { const k = b.dataset.k; b.classList.toggle('down', ap.keysDown.has(k)); b.classList.toggle('lock', atLatch.has(k)); }
+}
+function atStart() { if (!apOn()) { atNoRom(); return false; } atAudioStart(); if (!running) startRun(); return true; }
+function atBreak() { if (!apOn()) { atNoRom(); return; } if (running) stopRun(); ap.keyDown('BREAK'); ap.keyUp('BREAK'); resetCPU(true); atQueue.length = 0; setStatus('BREAK: the 6502, the 8255 and the VIA are reset'); startRun(); }
+// A key is held for at least 60 ms of the Atom's time, however short the click or key press, and the next key goes
+// down 40 ms after the last came up: the operating system looks at the keyboard between other work, debounces what it
+// finds, and two keys down at once are a different thing. When the emulation runs slower than real time, quick typing
+// is held back to that pace rather than lost.
+const AT_MINHOLD = 60000, AT_GAP = 40000, atLate = new Map(), atWait = [];   // keys to let go -> when; keys waiting to go down
+let atLastUp = -1e9;
+function atPress(who, k, sh) { atHeld.set(who, { k, sh, at: ap.ct }); atSync(); }
+function atDown(who, k, sh) {
+  if (k === 'BREAK') { atBreak(); return; }
+  if (!atStart()) return;
+  if (atLate.size || atWait.length || ap.ct - atLastUp < AT_GAP) { atWait.push({ who, k, sh, up: false }); return; }
+  atPress(who, k, sh);
+}
+function atRelease(who) {
+  const h = atHeld.get(who); if (!h) return; atHeld.delete(who); atLate.delete(who); atLastUp = ap.ct;
+  if (who === 'ptr' && !['SHIFT', 'CTRL', 'REPT'].includes(h.k)) atLatch.clear();
+  atSync();
+}
+function atUp(who) {
+  const w = atWait.find(x => x.who === who && !x.up); if (w) { w.up = true; return; }
+  const h = atHeld.get(who); if (!h) return;
+  if (ap.ct - h.at < AT_MINHOLD) { atLate.set(who, h.at + AT_MINHOLD); return; }
+  atRelease(who);
+}
+function atLatePump() {
+  for (const [who, t] of [...atLate]) if (ap.ct >= t) atRelease(who);
+  if (atWait.length && !atLate.size && ap.ct - atLastUp >= AT_GAP) {
+    const w = atWait.shift(); atPress(w.who, w.k, w.sh); if (w.up) atLate.set(w.who, ap.ct + AT_MINHOLD);
+  }
+}
+atCv.addEventListener('keydown', e => {
+  e.stopPropagation(); if (e.metaKey) return;
+  if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') { atPhysShift = true; atSync(); return; }
+  let m = AT_PCCODES[e.code] ? [AT_PCCODES[e.code], null] : AT_ARROWS[e.code] || (e.key && e.key.length === 1 ? atCharKey(e.key) : null);
+  if (!m) return; e.preventDefault(); if (e.repeat) return;
+  atDown(e.code, m[0], m[1]);
+});
+atCv.addEventListener('keyup', e => {
+  if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') { atPhysShift = false; atSync(); return; }
+  if (atHeld.has(e.code)) { e.stopPropagation(); atUp(e.code); }
+});
+atCv.addEventListener('blur', () => { for (const w of [...atHeld.keys()]) if (w !== 'type' && w !== 'ptr') atUp(w); atPhysShift = false; atSync(); });
+atCv.addEventListener('paste', e => { const t = e.clipboardData && e.clipboardData.getData('text'); if (t) { e.preventDefault(); atTypeText(t); } });
+atCv.addEventListener('pointerdown', () => { atAudioStart(); });
+function atRenderKb() {
   const q = t => esc(t).replace(/"/g, '&quot;');
-  $('syKp').innerHTML = SYM_LAYOUT.map(row => row.map(([k, low]) => {
-    const up = k === 'DEBUG ON' ? '' : SYM_SHIFTED[k] || '', hw = k === 'RST' || k.startsWith('DEBUG'), cls = hw || k === 'SHIFT' ? ' hw' : /^[0-9A-F]$/.test(k) ? ' hex' : '';
-    const tip = k === 'RST' ? 'RST: resets the board' : k === 'DEBUG ON' ? 'DEBUG ON: an NMI after every instruction outside SUPERMON' : k === 'DEBUG OFF' ? 'DEBUG OFF' : k === 'SHIFT' ? 'SHIFT: press, release, then press a key for its upper legend' : `${low}${up ? ' (shifted: ' + up + ')' : ''}`;
-    return `<button type="button" class="sk${cls}" data-k="${q(k)}" title="${q(tip)}">${up ? `<small>${esc(up)}</small>` : k === 'DEBUG ON' ? '<small>DEBUG</small>' : ''}<span>${esc(low)}</span></button>`;
-  }).join('')).join('');
-  for (const b of document.querySelectorAll('#syKp button')) {
+  $('atKb').innerHTML = ATOM_LAYOUT.map(row => `<div class="krow">${row.map(([k, label, w]) => {
+    const fn = !/^.$/.test(k) || '↕↔↑'.includes(k), brk = k === 'BREAK';
+    const tip = k === 'BREAK' ? 'BREAK: resets the Atom' : ['SHIFT', 'CTRL', 'REPT'].includes(k) ? `${k}: click to hold it down for the next key` : k === 'SPACE' ? 'space' : label;
+    return `<button type="button" class="ak${fn ? ' fn' : ''}${brk ? ' brk' : ''}" data-k="${q(k)}" style="flex-grow:${w || 1}" title="${q(tip)}">${esc(label.replace(' ', '\n'))}</button>`;
+  }).join('')}</div>`).join('');
+  for (const b of document.querySelectorAll('#atKb .ak')) {
     const k = b.dataset.k;
-    b.addEventListener('pointerdown', e => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (err) {} syKeyDown(k, 'ptr'); $('syKp').focus({ preventScroll: true }); });
-    const up = () => syKeyUp(k);
+    b.addEventListener('pointerdown', e => {
+      e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) {}
+      if (['SHIFT', 'CTRL', 'REPT'].includes(k)) { if (!atStart()) return; if (atLatch.has(k)) atLatch.delete(k); else atLatch.add(k); atSync(); return; }
+      atDown('ptr', k, null); atCv.focus({ preventScroll: true });
+    });
+    const up = () => atUp('ptr');
     b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('lostpointercapture', up);
   }
 }
-syRenderKp();
-// the PC keyboard on the keypad: hex digits, Enter, minus, the right arrow, Shift, and letters for the command keys
-const SY_PCKEYS = { Enter: 'CR', NumpadEnter: 'CR', Minus: '-', NumpadSubtract: '-', ArrowRight: '→', ShiftLeft: 'SHIFT', ShiftRight: 'SHIFT', KeyG: 'GO', KeyR: 'REG', KeyM: 'MEM', KeyL: 'L2', KeyS: 'S2' };
-function syPcKey(e) {
-  if (SY_PCKEYS[e.code]) return SY_PCKEYS[e.code];
-  const ch = (e.key || '').toUpperCase(); return /^[0-9A-F]$/.test(ch) && !e.code.startsWith('Key') || /^[A-F]$/.test(ch) ? ch : null;
+atRenderKb();
+// typing text: each key held 80 ms and released for 120 ms, of the Atom's own time, so the operating system sees each one
+const atQueue = []; let atQAt = 0, atQDown = null;
+function atTypeText(t) {
+  if (!atStart()) return;
+  let skipped = 0;
+  for (const ch of t.replace(/\r\n?/g, '\n')) { const m = atCharKey(ch); if (m) atQueue.push(m); else skipped++; }
+  atQAt = ap.ct;
+  atMsg(`Typing ${atQueue.length.toLocaleString('en-AU')} keys${skipped ? ` (${skipped} character${skipped === 1 ? '' : 's'} the Atom has no key for left out)` : ''}.`, 'ok');
 }
-$('syKp').addEventListener('keydown', e => {
-  e.stopPropagation(); if (e.ctrlKey || e.metaKey || e.altKey) return;
-  const k = syPcKey(e); if (!k) return; e.preventDefault(); if (!e.repeat) syKeyDown(k, e.code);
-});
-$('syKp').addEventListener('keyup', e => { const k = syPcKey(e); if (k) { e.stopPropagation(); syKeyUp(k); } });
-$('syKp').addEventListener('blur', () => { for (const k of [...syHeld.keys()]) syKeyUp(k); });
-// ---- the terminal: a screen of 24 lines, fed by the emulated SYM-1's CRT port or by a real one on a serial port ----
-const SY_COLS = 80, SY_ROWS = 24;
-let syLines = [''], syCol = 0, syTermDirty = true, syReal = null;
-function syPut(s) {
-  for (const ch of s) {
-    const c = ch.charCodeAt(0) & 0x7F;
-    if (c === 13) syCol = 0;
-    else if (c === 10) { syLines.push(''); syCol = 0; if (syLines.length > 400) syLines.splice(0, syLines.length - 400); }
-    else if (c === 8 || c === 0x7F) { if (syCol > 0) syCol--; }
-    else if (c === 7) syAudioBeep();
-    else if (c >= 32) {
-      let l = syLines[syLines.length - 1]; if (syCol >= SY_COLS) { syLines.push(''); syCol = 0; l = ''; }
-      l = l.padEnd(syCol, ' '); syLines[syLines.length - 1] = l.slice(0, syCol) + ch + l.slice(syCol + 1); syCol++;
-    }
-  }
-  syTermDirty = true;
+function atTypePump() {
+  if (!atQueue.length && !atQDown) return;
+  if (ap.ct < atQAt) return;
+  if (atQDown) { atHeld.delete('type'); atSync(); atQAt = ap.ct + (atQDown === 'RETURN' ? 500000 : 120000); atQDown = null; return; }
+  const [k, sh] = atQueue.shift(); atQDown = k; atHeld.set('type', { k, sh }); atSync(); atQAt = ap.ct + 80000;
 }
-function syDrawTerm() {
-  if (ap.rxOut.length && !syReal) syPut(ap.takeOutput());
-  if (!syTermDirty) return; syTermDirty = false;
-  const t = $('syTerm'), last = syLines.length - 1, view = syLines.slice(-SY_ROWS);
-  t.innerHTML = view.map((l, i) => i === view.length - 1 && i + syLines.length - view.length === last ? esc(l.slice(0, syCol)) + `<span class="cur">${esc(l[syCol] || ' ')}</span>` + esc(l.slice(syCol + 1)) : esc(l)).join('\n');
-  t.scrollTop = t.scrollHeight;
-}
-function syTermInfo() {
-  $('syTermInfo').textContent = syReal ? (syReal.port ? `connected at ${$('syBaud').value} baud` : 'not connected') : ap.txQ.length ? `${ap.txQ.length} characters to send` : `CRT port · ${ap.baud} baud`;
-}
-// what the terminal sends: CR for Enter, BS for Backspace, control codes with Ctrl
-function sySendText(s) {
-  if ($('syCaps').checked) s = s.toUpperCase();
-  if (syReal) { syRealWrite(s); return; }
-  if (!apOn()) { syNoRom(); return; }
-  syAudioStart(); ap.send(s); if (!running) startRun();
-}
-$('syTerm').addEventListener('keydown', e => {
-  e.stopPropagation(); if (e.metaKey || e.altKey) return;
-  let s = null;
-  if (e.key === 'Enter') s = '\r'; else if (e.key === 'Backspace') s = '\b'; else if (e.key === 'Escape') s = '\x1B'; else if (e.key === 'Tab') s = '\t';
-  else if (e.ctrlKey) { const c = (e.key || '').toUpperCase().charCodeAt(0); if (e.key.length === 1 && c >= 0x40 && c < 0x60) s = String.fromCharCode(c - 0x40); }
-  else if (e.key && e.key.length === 1) s = e.key;
-  if (s === null) return; e.preventDefault(); sySendText(s);
-});
-$('syTerm').addEventListener('paste', e => { const t = e.clipboardData && e.clipboardData.getData('text'); if (t) { e.preventDefault(); sySendText(t.replace(/\r\n?|\n/g, '\r')); } });
-$('syClear').onclick = () => { syLines = ['']; syCol = 0; syTermDirty = true; syDrawTerm(); $('syTerm').focus(); };
-$('sySend').onclick = () => { const t = $('syPaste').value; if (!t) return; sySendText(t.replace(/\r\n?|\n/g, '\r') + (/[\r\n]$/.test(t) ? '' : '\r')); syMsg(`Sending ${t.length.toLocaleString('en-AU')} characters through the terminal${syReal ? '' : ', each as SUPERMON asks for it'}.`, 'ok'); $('syTerm').focus(); };
-$('syBaud').onchange = () => {
-  const b = +$('syBaud').value; ap.baud = b; try { localStorage.setItem(SY_LS + 'baud', String(b)); } catch (e) {}
-  if (syReal && syReal.port) { syRealClose().then(() => syMsg(`Baud rate set to ${b}: press Connect again.`)); return; }
-  syMsg(`Terminal at ${b} baud. SUPERMON measures the rate when you log on, so press RST and type Q.`); syTermInfo();
+$('atType').onclick = () => { const t = $('atPaste').value; if (!t) return; atTypeText(t + (/[\r\n]$/.test(t) ? '' : '\n')); atCv.focus(); };
+$('atBreak').onclick = atBreak;
+// ---- ROMs: recognised by their contents, or placed by their names ----
+const AT_KNOWN = {
+  '289B7791': { label: 'Atom BASIC and operating system', socket: 'IC20' },
+  '81D86AF7': { label: 'floating point and COLOUR', socket: 'IC21' },
+  '3D8D5C18': { label: 'Program Power Toolbox', socket: 'IC24' },
+  'C431A9B7': { label: 'disc operating system', skip: 'it belongs on the disc pack\'s controller card, which is not emulated' },
+  '20158BD8': { label: 'BBC BASIC conversion operating system', skip: 'the BBC BASIC conversion card is not emulated yet' },
+  '427B228B': { label: 'BBC BASIC conversion operating system', skip: 'the BBC BASIC conversion card is not emulated yet' },
+  '79434781': { label: 'BBC BASIC', skip: 'the BBC BASIC conversion card is not emulated yet' }
 };
-// ---- a real SYM-1 on a serial port (Web Serial: Chrome and Edge) ----
-// RS-232 from connector T (pin 2 in, pin 3 out, pin 1 ground): 8 data bits, no parity, 2 stop bits, as SUPERMON sends them; no handshake lines.
-async function syRealOpen() {
-  if (!('serial' in navigator)) { syMsg('This browser cannot reach serial ports: use Chrome or Edge on a computer, and open the emulator from its web address (not inside a preview).', 'err'); return; }
-  try {
-    const port = await navigator.serial.requestPort();
-    await port.open({ baudRate: +$('syBaud').value, dataBits: 8, stopBits: 2, parity: 'none', flowControl: 'none' });
-    syReal.port = port; syReal.writer = port.writable.getWriter(); syReal.reading = true;
-    syMsg(`Connected at ${$('syBaud').value} baud. Press RST on your SYM-1, then type Q here to log on.`, 'ok'); syTermInfo(); $('syConnect').textContent = 'Disconnect';
-    (async () => {
-      while (syReal && syReal.port === port && port.readable && syReal.reading) {
-        const r = port.readable.getReader(); syReal.reader = r;
-        try { for (;;) { const { value, done } = await r.read(); if (done) break; syPut(String.fromCharCode(...value)); syDrawTerm(); } }
-        catch (e) { if (syReal && syReal.reading) syMsg('The serial port stopped: ' + (e && e.message ? e.message : 'it was disconnected') + '.', 'err'); break; }
-        finally { r.releaseLock(); }
-      }
-    })();
-  } catch (e) { if (e && e.name !== 'NotFoundError') syMsg('Could not open the serial port: ' + (e && e.message ? e.message : e) + '.', 'err'); }
+const atRoms = {};      // socket -> { name, label, bytes (the socket's size) }
+function atCrc(b) { let c = ~0; for (const x of b) { c ^= x; for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xEDB88320 : c >>> 1; } return (~c >>> 0).toString(16).toUpperCase().padStart(8, '0'); }
+const atB64 = bytes => { let s = ''; for (const x of bytes) s += String.fromCharCode(x); return btoa(s); };
+const atUn64 = s => { s = atob(s); const b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; };
+// where a ROM goes: { socket, half (for IC20: 0 the C000h half, 1 the F000h half), label } or { skip }
+function atPlaceOf(name, bytes) {
+  const crc = atCrc(bytes), k = AT_KNOWN[crc];
+  if (k) return k.skip ? { skip: `${name} (${k.label}): ${k.skip}`, crc } : { socket: k.socket, label: k.label, crc };
+  const n = name.toLowerCase().replace(/\.\w+$/, '');
+  if (bytes.length === 0x2000) return /bbc/.test(n) ? { skip: `${name}: an 8K ROM that is not Atom BASIC`, crc } : { socket: 'IC20', label: name, crc };
+  if (bytes.length !== 0x1000) return { skip: `${name}: not a 4K or 8K ROM`, crc };
+  if (/f000|kern|\bos\b/.test(n)) return { socket: 'IC20', half: 1, label: name, crc };
+  if (/c000|basic/.test(n) && !/bbc/.test(n)) return { socket: 'IC20', half: 0, label: name, crc };
+  if (/d000|float/.test(n)) return { socket: 'IC21', label: name, crc };
+  if (/a000|util|tool/.test(n)) return { socket: 'IC24', label: name, crc };
+  return { skip: `${name}: not recognised (name it with its address, …_A000.ROM or …_D000.ROM)`, crc };
 }
-async function syRealClose() {
-  if (!syReal || !syReal.port) return;
-  const p = syReal.port; syReal.reading = false;
-  try { if (syReal.reader) await syReal.reader.cancel(); } catch (e) {}
-  try { if (syReal.writer) { syReal.writer.releaseLock(); } } catch (e) {}
-  try { await p.close(); } catch (e) {}
-  syReal.port = null; syReal.writer = null; syReal.reader = null; $('syConnect').textContent = 'Connect…'; syTermInfo();
+function atStore(s) { try { if (atRoms[s]) localStorage.setItem(AT_LS + 'rom.' + s, JSON.stringify({ name: atRoms[s].name, label: atRoms[s].label, data: atB64(atRoms[s].bytes) })); else localStorage.removeItem(AT_LS + 'rom.' + s); } catch (e) {} }
+function atPut(pl, name, bytes) {
+  const sock = ap.sockets.find(x => x.name === pl.socket);
+  if (pl.half !== undefined) {
+    const cur = atRoms.IC20 ? atRoms.IC20.bytes.slice() : new Uint8Array(0x2000).fill(0xFF);
+    cur.set(bytes, pl.half * 0x1000);
+    const other = atRoms.IC20 && atRoms.IC20.halves ? atRoms.IC20.halves : ['', ''];
+    other[pl.half] = name;
+    atRoms.IC20 = { name: other.filter(x => x).join(' + '), label: other[0] && other[1] ? 'Atom BASIC and operating system' : (pl.half ? 'operating system (F000h half)' : 'BASIC (C000h half)'), bytes: cur, halves: other };
+  } else atRoms[pl.socket] = { name, label: pl.label, bytes: bytes.length === sock.size ? bytes : bytes.slice(0, sock.size) };
+  atStore(pl.socket);
 }
-function syRealWrite(s) {
-  if (!syReal.writer) { syMsg('Not connected: press Connect… and choose the serial port your SYM-1 is on.', 'err'); return; }
-  syReal.writer.write(Uint8Array.from([...s].map(c => c.charCodeAt(0) & 0x7F))).catch(e => syMsg('Could not send: ' + (e && e.message ? e.message : e), 'err'));
-}
-$('syLink').onchange = () => {
-  const real = $('syLink').value === 'real';
-  if (!real) { syRealClose(); syReal = null; } else syReal = syReal || { port: null };
-  $('syConnect').hidden = !real; syLines = ['']; syCol = 0; syTermDirty = true; syTermInfo();
-  syMsg(real ? 'The terminal now talks to a real SYM-1: wire the terminal connector T to a serial port of this computer (pin 2 RS-232 in, pin 3 RS-232 out, pin 1 ground; a USB serial adapter will do), choose the baud rate, then Connect.' : 'The terminal talks to the emulated SYM-1 again.');
-};
-$('syConnect').onclick = () => { if (syReal && syReal.port) syRealClose(); else syRealOpen(); };
-// ---- ROMs: SUPERMON goes in P0; others by their contents or the address in their file names ----
-const SY_KNOWN = {
-  '7A4B1E12': { label: 'SUPERMON 1.1', addr: 0x8000, socket: 'P0' },
-  'F9243C95': { label: 'RAE-1 (Resident Assembler/Editor, part 1)', addr: 0xB000 },
-  '0F57ABC6': { label: 'RAE-1 (part 2)', addr: 0xE000 }
-};
-const syRoms = {};      // socket -> { name, label, addr, bytes }
-function syCrc(b) { let c = ~0; for (const x of b) { c ^= x; for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xEDB88320 : c >>> 1; } return (~c >>> 0).toString(16).toUpperCase().padStart(8, '0'); }
-const syB64 = bytes => { let s = ''; for (const x of bytes) s += String.fromCharCode(x); return btoa(s); };
-const syUn64 = s => { s = atob(s); const b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; };
-// where a ROM may go: a 2K block from 8000h up that no device on the board answers (not A000h-AFFFh or F800h-FFFFh)
-const syAddrOk = (a, size) => a >= 0x8000 && !(a < 0xB000 && a + size > 0xA000) && a + size <= 0xF800 && a % 0x800 === 0;
-function syPlaceOf(name, bytes) {
-  const crc = syCrc(bytes), k = SY_KNOWN[crc];
-  if (k) return { addr: k.addr, label: k.label, socket: k.socket, crc };
-  const m = /(?:^|[^0-9A-F])([89A-F][0-9A-F]00)(?:[^0-9A-F]|$)/i.exec(name.replace(/\.\w+$/, ''));
-  if (m) { const a = parseInt(m[1], 16); if (syAddrOk(a, bytes.length)) return { addr: a, label: name, crc }; }
-  return { addr: -1, label: name, crc };
-}
-function syStore(s) { try { if (syRoms[s]) localStorage.setItem(SY_LS + 'rom.' + s, JSON.stringify({ name: syRoms[s].name, label: syRoms[s].label, addr: syRoms[s].addr, data: syB64(syRoms[s].bytes) })); else localStorage.removeItem(SY_LS + 'rom.' + s); } catch (e) {} }
-function sySockShow() {
+function atSockShow() {
   const q = t => esc(t).replace(/"/g, '&quot;');
-  $('sySockets').innerHTML = ap.sockets.map(s => {
-    const r = syRoms[s.name], cls = r ? 'fitted' : s.name === 'P0' ? 'missing' : 'empty';
-    const tip = `${s.name} (${s.u}): ${r ? r.label + ' at ' + h4(r.addr) + 'h–' + h4(r.addr + r.bytes.length - 1) + 'h, from ' + r.name : s.name === 'P0' ? 'empty: SUPERMON goes here, at 8000h' : 'empty'}. Click to fit a ROM file of your own (2K or 4K); it goes at the address in its name (…_C000.BIN), or at ${h4(s.addr)}h.`;
-    return `<div class="sock ${cls}"><button type="button" class="chipbtn" data-s="${s.name}" title="${q(tip)}"><b>${s.name}</b><span class="what">${s.u}${r ? ' · ' + h4(r.addr) + 'h' : ''}</span><span class="file">${esc(r ? r.label : s.name === 'P0' ? 'needs SUPERMON' : '2K or 4K ROM')}</span><span class="tag">${r ? (r.bytes.length / 1024) + 'K' : s.name === 'P0' ? 'missing' : 'empty'}</span></button>${r ? `<button type="button" class="unfit" data-u="${s.name}" title="Take this ROM out of ${s.name}">remove</button>` : ''}</div>`;
+  const what = { IC20: 'BASIC C000h, OS F000h · 8K', IC21: 'floating point D000h · 4K', IC24: 'utility A000h · 4K', DOS: 'disc ROM E000h' };
+  $('atSockets').innerHTML = ap.sockets.map(s => {
+    if (s.name === 'DOS') return `<div class="sock empty"><button type="button" class="chipbtn" disabled title="The disc operating system lives on the disc pack's controller card, which is not emulated"><b>E000h</b><span class="what">disc card</span><span class="file">not emulated</span><span class="tag">—</span></button></div>`;
+    const r = atRoms[s.name], cls = r ? 'fitted' : s.name === 'IC20' ? 'missing' : 'empty';
+    const tip = `${s.name}: ${r ? r.label + ', from ' + r.name : s.name === 'IC20' ? 'empty: Atom BASIC and the operating system go here (abasic.ic20, 8K)' : 'empty'}. Click to fit a ROM file of your own.`;
+    return `<div class="sock ${cls}"><button type="button" class="chipbtn" data-s="${s.name}" title="${q(tip)}"><b>${s.name}</b><span class="what">${what[s.name]}</span><span class="file">${esc(r ? r.label : s.name === 'IC20' ? 'needs abasic.ic20' : 'empty')}</span><span class="tag">${r ? 'fitted' : s.name === 'IC20' ? 'missing' : 'empty'}</span></button>${r ? `<button type="button" class="unfit" data-u="${s.name}" title="Take this ROM out of ${s.name}">remove</button>` : ''}</div>`;
   }).join('');
 }
-function syFit() {
-  ap.rom.fill(0);
-  for (const s of ap.sockets) { s.fitted = false; s.label = ''; }
-  for (const [s, r] of Object.entries(syRoms)) ap.fitRom(s, r.addr, r.bytes, r.label);
-  ap.buildRomChips(); disDirty = true; sySockShow(); return apOn();
+function atFit() {
+  for (const s of ap.sockets) { if (atRoms[s.name]) ap.fitRom(s.name, atRoms[s.name].bytes, atRoms[s.name].label); else ap.removeRom(s.name); }
+  disDirty = true; atSockShow(); try { mcTileSig = ''; } catch (e) {} return apOn();
 }
-function syNoRom() { setStatus('Load the SYM-1 ROMs to switch on'); syMsg('The SYM-1 needs SUPERMON in socket P0: load your ROM folder (symon1_1.bin, a 4K ROM), or click P0 to fit it.', 'err'); }
-function syPowerOn() {
+function atNoRom() { setStatus('Load the Atom ROMs to switch on'); atMsg('The Atom needs BASIC and its operating system in IC20: load your ROM folder (abasic.ic20, 8K), or click IC20 to fit it.', 'err'); }
+function atPowerOn() {
   if (running) stopRun();
-  for (const k of [...syHeld.keys()]) syKeyUp(k);
-  syRecording = false; ap.rec = null; ap.stopTape();
-  ap.setRam(+$('syRam').value); syJumpers();
-  if (!syFit()) { ap.reset(true); resetCPU(true); syNoRom(); render(); return; }
+  atHeld.clear(); atLate.clear(); atWait.length = 0; atLatch.clear(); atQueue.length = 0; atQDown = null;
+  atRecording = false; ap.rec = null; ap.stopTape();
+  atConfig();
+  if (!atFit()) { ap.reset(true); resetCPU(true); atNoRom(); atDraw(true); render(); return; }
   ap.reset(true); resetCPU(true); $('speed').value = 'real'; runRate = 'real'; startRun();
-  try { localStorage.setItem(SY_LS + 'ram', $('syRam').value); } catch (e) {}
+  atCv.focus({ preventScroll: true });
 }
-// a free socket for a ROM: the one it is known for, else the first empty one (not P0 unless it is SUPERMON)
-function syFreeSocket(pl) {
-  if (pl.socket) return pl.socket;
-  for (const s of ['P1', 'P2', 'P3']) if (!syRoms[s] || syRoms[s].addr === pl.addr) return s;
-  return null;
-}
-// Picking a folder: Chrome, Edge, Firefox and Safari on a computer. iPhones and iPads report webkitdirectory but cannot
-// pick a folder, so there (and wherever it is missing) the main button picks files; ROM files… always picks files.
-const syIos = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const syDirOk = 'webkitdirectory' in HTMLInputElement.prototype && !syIos;
-if (!syDirOk) { $('syLoadRom').textContent = 'Load ROM files…'; $('syLoadFiles').hidden = true; }
-$('syLoadFiles').onclick = () => $('syRomFile').click();
-$('syLoadRom').onclick = () => $(syDirOk ? 'syRomDir' : 'syRomFile').click();
-function syTakeFiles(input) { const all = [...input.files]; input.value = ''; syTakeList(all); }
-function syTakeList(all) {
+const atIos = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const atDirOk = 'webkitdirectory' in HTMLInputElement.prototype && !atIos;
+if (!atDirOk) { $('atLoadRom').textContent = 'Load ROM files…'; $('atLoadFiles').hidden = true; }
+$('atLoadFiles').onclick = () => $('atRomFile').click();
+$('atLoadRom').onclick = () => $(atDirOk ? 'atRomDir' : 'atRomFile').click();
+function atTakeFiles(input) { const all = [...input.files]; input.value = ''; atTakeList(all); }
+function atTakeList(all) {
   if (!all.length) return;
-  const fs = all.filter(f => f.size === 2048 || f.size === 4096), other = all.length - fs.length;
+  const fs = all.filter(f => f.size === 0x1000 || f.size === 0x2000), other = all.length - fs.length;
   Promise.all(fs.map(f => f.arrayBuffer().then(b => [f.name, new Uint8Array(b)]))).then(list => {
     const used = [], skipped = [];
-    // SUPERMON first, then the known ROMs, then the ones placed by their names
-    list.sort((a, b) => (SY_KNOWN[syCrc(b[1])] ? 1 : 0) - (SY_KNOWN[syCrc(a[1])] ? 1 : 0));
+    list.sort((a, b) => (AT_KNOWN[atCrc(b[1])] ? 1 : 0) - (AT_KNOWN[atCrc(a[1])] ? 1 : 0));
     for (const [name, bytes] of list) {
-      const pl = syPlaceOf(name, bytes); if (pl.addr < 0) { skipped.push(name); continue; }
-      const s = syFreeSocket(pl); if (!s) { skipped.push(name + ' (no free socket)'); continue; }
-      syRoms[s] = { name, label: pl.label, addr: pl.addr, bytes }; syStore(s); used.push(`${name} in ${s} at ${h4(pl.addr)}h`);
+      const pl = atPlaceOf(name, bytes); if (pl.skip) { skipped.push(pl.skip); continue; }
+      atPut(pl, name, bytes); used.push(`${name} in ${pl.socket}${pl.half !== undefined ? (pl.half ? ' (F000h half)' : ' (C000h half)') : ''}`);
     }
-    if (used.length) syMsg(`Fitted ${used.join(', ')}.` + (skipped.length ? ` Not placed: ${skipped.join(', ')} (click a socket to fit one; its file name needs the address, …_C000.BIN).` : '') + (other ? ` ${other} other file${other === 1 ? '' : 's'} ignored.` : '') + (syRoms.P0 ? '' : ' SUPERMON (P0) is still missing.'), syRoms.P0 ? 'ok' : 'err');
-    else syMsg(`No SYM-1 ROM was found among ${all.length} file${all.length === 1 ? '' : 's'}: SUPERMON 1.1 and the RAE ROMs are recognised by their contents; other 2K and 4K ROMs need their address in the file name (…_C000.BIN).`, 'err');
-    if (used.length) syPowerOn(); else { sySockShow(); render(); }
+    if (used.length) atMsg(`Fitted ${used.join(', ')}.` + (skipped.length ? ` Not fitted: ${skipped.join('; ')}.` : '') + (other ? ` ${other} other file${other === 1 ? '' : 's'} ignored.` : '') + (atRoms.IC20 ? '' : ' IC20 (BASIC and the operating system) is still missing.'), atRoms.IC20 ? 'ok' : 'err');
+    else atMsg(`No Atom ROM was found among ${all.length} file${all.length === 1 ? '' : 's'}.` + (skipped.length ? ` ${skipped.join('; ')}.` : ''), 'err');
+    if (used.length) atPowerOn(); else { atSockShow(); render(); }
   });
 }
-$('syRomDir').onchange = () => syTakeFiles($('syRomDir'));
-$('syRomFile').onchange = () => syTakeFiles($('syRomFile'));
-{ const pan = $('syLoadRom').closest('section');
+$('atRomDir').onchange = () => atTakeFiles($('atRomDir'));
+$('atRomFile').onchange = () => atTakeFiles($('atRomFile'));
+{ const pan = $('atLoadRom').closest('section');
   pan.addEventListener('dragover', e => { if ([...e.dataTransfer.types].includes('Files')) e.preventDefault(); });
-  pan.addEventListener('drop', e => { if (!e.dataTransfer.files.length) return; e.preventDefault(); syTakeList([...e.dataTransfer.files]); }); }
-let sySockTarget = null;
-$('sySockets').addEventListener('click', e => {
+  pan.addEventListener('drop', e => { if (!e.dataTransfer.files.length) return; e.preventDefault(); atTakeList([...e.dataTransfer.files]); }); }
+let atSockTarget = null;
+$('atSockets').addEventListener('click', e => {
   const u = e.target.closest('[data-u]'), b = e.target.closest('[data-s]');
-  if (u) { const s = u.dataset.u; delete syRoms[s]; syStore(s); syMsg(`The ROM was taken out of ${s}.`); syPowerOn(); }
-  else if (b) { sySockTarget = b.dataset.s; $('sySockFile').click(); }
+  if (u) { const s = u.dataset.u; delete atRoms[s]; atStore(s); atMsg(`The ROM was taken out of ${s}.`); atPowerOn(); }
+  else if (b) { atSockTarget = b.dataset.s; $('atSockFile').click(); }
 });
-$('sySockFile').onchange = () => {
-  const f = $('sySockFile').files[0], s = sySockTarget; $('sySockFile').value = ''; if (!f || !s) return;
+$('atSockFile').onchange = () => {
+  const f = $('atSockFile').files[0], s = atSockTarget; $('atSockFile').value = ''; if (!f || !s) return;
   f.arrayBuffer().then(buf => {
-    const bytes = new Uint8Array(buf);
-    if (bytes.length !== 2048 && bytes.length !== 4096) { syMsg(`${f.name} is ${bytes.length.toLocaleString('en-AU')} bytes: a socket takes a 2K ROM (2316B or 2716) or a 4K one (2332).`, 'err'); return; }
-    const pl = syPlaceOf(f.name, bytes), sock = ap.sockets.find(x => x.name === s);
-    let addr = pl.addr >= 0 ? pl.addr : sock.addr;
-    if (s === 'P0' && pl.addr < 0) addr = 0x8000;
-    if (!syAddrOk(addr, bytes.length)) { syMsg(`${f.name} cannot go at ${h4(addr)}h: name it with the address it belongs at (…_C000.BIN), a 2K block from 8000h to F7FFh outside A000h–AFFFh.`, 'err'); return; }
-    syRoms[s] = { name: f.name, label: pl.label, addr, bytes }; syStore(s);
-    syMsg(`${f.name} fitted in ${s} at ${h4(addr)}h–${h4(addr + bytes.length - 1)}h (CRC ${pl.crc}).`, 'ok');
-    syPowerOn();
+    const bytes = new Uint8Array(buf), size = ap.sockets.find(x => x.name === s).size;
+    if (s === 'IC20' && bytes.length === 0x1000) { const pl = atPlaceOf(f.name, bytes); if (pl.socket !== 'IC20') { atMsg(`${f.name} is 4K: IC20 takes the 8K ROM, or its halves named …kernel… (F000h) and …basic… (C000h).`, 'err'); return; } atPut(pl, f.name, bytes); }
+    else if (bytes.length !== size) { atMsg(`${f.name} is ${bytes.length.toLocaleString('en-AU')} bytes: ${s} takes a ${size / 1024}K ROM.`, 'err'); return; }
+    else { const k = AT_KNOWN[atCrc(bytes)]; atPut({ socket: s, label: k && !k.skip ? k.label : f.name }, f.name, bytes); }
+    atMsg(`${f.name} fitted in ${s} (CRC ${atCrc(bytes)}).`, 'ok');
+    atPowerOn();
   });
 };
-$('syRestart').onclick = syPowerOn;
-$('syRam').onchange = syPowerOn;
-function syJumpers() {
-  ap.jumpers.MM = $('syJMM').checked; ap.jumpers.W24 = ap.jumpers.X25 = $('syJWX').checked; ap.jumpers.JJ = ap.jumpers.KK = ap.jumpers.LL = $('syJWP').checked; ap.via2Fitted = $('syVia2').checked;
-  try { localStorage.setItem(SY_LS + 'jumpers', JSON.stringify({ MM: $('syJMM').checked, WX: $('syJWX').checked, WP: $('syJWP').checked, via2: $('syVia2').checked })); } catch (e) {}
+$('atRestart').onclick = atPowerOn;
+// ---- what is fitted ----
+function atConfig() {
+  const c = { text: +$('atText').value, video: +$('atVideo').value, via: $('atVia').checked, colour: $('atColour').checked };
+  ap.setConfig({ ...c, hz50: c.colour }); atPalName = $('atPal').value; $('atPal').disabled = !c.colour;
+  $('atRamInfo').textContent = `${ap.ramKB()}K RAM · ${c.colour ? '50 Hz' : '60 Hz'}`;
+  try { localStorage.setItem(AT_LS + 'config', JSON.stringify({ ...c, pal: atPalName })); } catch (e) {}
 }
-for (const id of ['syJMM', 'syJWX', 'syJWP', 'syVia2']) $(id).onchange = () => { syJumpers(); disDirty = true; render(); };
+for (const id of ['atText', 'atVideo', 'atVia', 'atColour']) $(id).onchange = () => { atConfig(); atPowerOn(); };
+$('atPal').onchange = () => { atConfig(); atDraw(true); };
 // ---- programs ----
-$('syBinIn').onclick = () => $('syBinFile').click();
-$('syBinFile').onchange = () => {
-  const f = $('syBinFile').files[0]; $('syBinFile').value = ''; if (!f) return;
+$('atBinIn').onclick = () => $('atBinFile').click();
+$('atBinFile').onchange = () => {
+  const f = $('atBinFile').files[0]; $('atBinFile').value = ''; if (!f) return;
   f.arrayBuffer().then(buf => {
-    const bytes = new Uint8Array(buf), addr = parseInt($('syBinAddr').value, 16);
-    if (!(addr >= 0 && addr < 0x1000)) { syMsg('The load address must be a hexadecimal address in the on-board RAM (0000–0FFF).', 'err'); return; }
+    const bytes = new Uint8Array(buf), addr = parseInt($('atBinAddr').value, 16);
+    if (!(addr >= 0 && addr < 0x10000)) { atMsg('The load address must be a hexadecimal address in the Atom\'s RAM.', 'err'); return; }
     const r = ap.loadBin(bytes, addr); disDirty = true;
-    if (!r.ok) { syMsg(`${f.name} would end at ${h4(r.end - 1)}h, beyond the ${ap.ramKB}K of RAM.`, 'err'); return; }
-    syMsg(`${f.name} loaded at ${h4(r.addr)}h–${h4(r.end - 1)}h (${bytes.length.toLocaleString('en-AU')} bytes). Start it with GO ${h4(r.addr).replace(/^0+(?=.)/, '')} CR on the keypad, or G${h4(r.addr)} in the terminal, if that is its entry point.`, 'ok');
+    if (!r.ok) { atMsg(`${f.name} does not fit at ${h4(addr)}h: ${h4(r.bad)}h is not in the RAM fitted (0000h–03FFh, 2800h–${h4(0x2800 + ap.cfg.text * 0x400 - 1)}h, 8000h–${h4(0x8000 + ap.cfg.video * 0x400 - 1)}h).`, 'err'); return; }
+    atMsg(`${f.name} loaded at ${h4(r.addr)}h–${h4(r.end - 1)}h (${bytes.length.toLocaleString('en-AU')} bytes). If it is machine code, start it with LINK #${h4(r.addr)} at the > prompt.`, 'ok');
     render();
   });
 };
-$('syListing').onclick = () => sySaved(benchDownload(`sym1-listing-${benchStamp()}.txt`, ap.report(), 'text/plain;charset=utf-8'), f => `Listing saved as ${f}: registers, the display, the ROM sockets, System RAM and a hex dump of RAM.`);
-function sySaved(p, text) {
-  p.then(n => { if (n) syMsg(text(n) + ' Look in your downloads.', 'ok'); else syMsg('Not saved: the download was declined.'); })
-   .catch(e => syMsg('Could not save the file' + (e && e.message ? ': ' + e.message : '.'), 'err'));
+$('atListing').onclick = () => atSaved(benchDownload(`atom-listing-${benchStamp()}.txt`, ap.report(), 'text/plain;charset=utf-8'), f => `Listing saved as ${f}: registers, the screen mode, the ROMs, the text screen and a hex dump of RAM.`);
+$('atShot').onclick = () => {
+  atDraw(true);
+  atCv.toBlob(b => { if (!b) return; b.arrayBuffer().then(buf => atSaved(benchDownload(`atom-screen-${benchStamp()}.png`, new Uint8Array(buf), 'image/png'), f => `Screen saved as ${f}.`)); }, 'image/png');
+};
+function atSaved(p, text) {
+  p.then(n => { if (n) atMsg(text(n) + ' Look in your downloads.', 'ok'); else atMsg('Not saved: the download was declined.'); })
+   .catch(e => atMsg('Could not save the file' + (e && e.message ? ': ' + e.message : '.'), 'err'));
 }
 // ---- the hardware panel ----
-let sySig = '';
-const syBits = (v, n) => v.toString(2).padStart(n || 8, '0');
-function renderSymState() {
-  const r = ap.riot, v1 = ap.via1, v3 = ap.via3, sr = a => r.ram[a & 0x7F], d = ap.u37;
-  const u37 = d < 6 ? `digit <b>${d + 1}</b> lit` : d === 6 ? '<b>speaker</b> on' : d === 7 ? '<b>cassette out</b> high' : 'off (PB3 high)';
+let atSig = '';
+const atBits = (v, n) => v.toString(2).padStart(n || 8, '0');
+function renderAtomState() {
+  const p = ap.ppi, a = p.pa(), c = p.pc(), m = ap.vdgMode(), row = a & 15, v = ap.via;
+  const mode = m.ag ? `${VDG_GMODES[m.gm][0]} (CLEAR ${ATOM_MODE_NAMES[VDG_GMODES[m.gm][0]]})` : 'alphanumeric and semigraphics 4 (CLEAR 0)';
   const keys = [...ap.keysDown].join(' ') || 'none';
-  const html = `<div class="blk"><div class="hd">6532 RIOT (U27) · keypad, display, serial</div><div class="kv">Port A <b>${syBits(r.pa())}</b> (DDR ${syBits(r.ddra)}) · port B <b>${syBits(r.pb())}</b> (DDR ${syBits(r.ddrb)})<br>U37 (74145): PB0–PB3 = <b>${d}</b>: ${u37} · keys down: <b>${esc(keys)}</b><br>Timer <b>${h2(r.timer)}</b> ÷${r.div}${r.tFlag ? ' · <b>ran out</b>' : ''}</div></div>
-    <div class="blk"><div class="hd">Serial (CRT port)</div><div class="kv">CRT out (PB4) <b>${r.pb() >> 4 & 1}</b> · CRT in (PB7) <b>${ap.crtIn()}</b> (inverted RS-232: idle low) · terminal <b>${ap.baud}</b> baud${ap.txQ.length ? ` · <b>${ap.txQ.length}</b> to send` : ''}<br>SDBYT (A651h) <b>${h2(sr(0x51))}</b> · TOUTFL (A654h) <b>${h2(sr(0x54))}</b> · TECHO (A653h) <b>${h2(sr(0x53))}</b></div></div>
-    <div class="blk"><div class="hd">VIA 1 (U25) · power-on reset, cassette</div><div class="kv">PCR <b>${h2(v1.pcr)}</b> · CA2 <b>${v1.ca2()}</b> (POR' ${v1.ca2() ? '<b>active</b>: P0 answers everywhere' : 'off'}) · tape remote (CB2) <b>${v1.cb2()}</b> · cassette in (PB6) <b>${ap.tapeIn}</b> · cassette out <b>${ap.tapeOutLv}</b></div></div>
-    <div class="blk"><div class="hd">VIA 3 (U29) · protection, debug</div><div class="kv">Port A <b>${syBits(v3.pa())}</b>: System RAM <b>${v3.pa() & 1 || !ap.jumpers.MM ? 'writable' : 'protected'}</b> · DEBUG flip-flop <b>${ap.debug ? 'ON' : 'off'}</b>${ap.jumpers.W24 ? ' (PA4/PA5 can switch it)' : ''}</div></div>
-    <div class="blk"><div class="hd">Machine</div><div class="kv">SYM-1 · <b>${ap.ramKB}K</b> RAM · ROMs: <b>${ap.sockets.filter(s => s.fitted).map(s => s.name + ' ' + h4(s.addr) + 'h').join(', ') || 'none'}</b>${ap.via2Fitted ? ' · VIA 2 fitted' : ''} · NMIs (trace) <b>${(ap.nmis || 0).toLocaleString('en-AU')}</b></div></div>`;
-  if (html !== sySig) { sySig = html; $('syState').innerHTML = html; }
+  const html = `<div class="blk"><div class="hd">8255 (IC25) · keyboard, 6847 mode, cassette</div><div class="kv">Port A <b>${atBits(a)}</b>: keyboard row <b>${row < 10 ? row : 'none (' + row + ')'}</b> · 6847 A/G <b>${m.ag}</b>, GM <b>${atBits(m.gm, 3)}</b><br>Port B <b>${atBits(p.pb())}</b> · keys down: <b>${esc(keys)}</b><br>Port C <b>${atBits(c)}</b>: tape out <b>${c & 1}</b> · 2.4 kHz gate <b>${c >> 1 & 1}</b> · speaker <b>${c >> 2 & 1}</b> · CSS <b>${c >> 3 & 1}</b> · 2.4 kHz <b>${c >> 4 & 1}</b> · cassette in <b>${c >> 5 & 1}</b> · REPT <b>${c >> 6 & 1}</b> · FS <b>${c >> 7}</b><br>Control <b>${h2(p.ctl)}</b> · cassette output <b>${ap.casLevel()}</b></div></div>
+    <div class="blk"><div class="hd">6847 (IC31) · picture</div><div class="kv">Mode <b>${mode}</b> · colour set <b>${m.css}</b> · ${ap.cfg.colour ? '<b>50 Hz</b> (colour board: 312 lines)' : '<b>60 Hz</b> (262 lines)'} · frames <b>${ap.frames.toLocaleString('en-AU')}</b></div></div>
+    <div class="blk"><div class="hd">VIA (IC1) · printer port</div><div class="kv">${ap.cfg.via ? `Port A <b>${atBits(v.pa())}</b> (DDR ${atBits(v.ddra)}) · port B <b>${atBits(v.pb())}</b> · PCR <b>${h2(v.pcr)}</b> · IFR <b>${h2(v.ifr)}</b> · IER <b>${h2(v.ier)}</b> · T1 <b>${h4(v.t1)}</b> · IRQs <b>${(ap.irqs || 0).toLocaleString('en-AU')}</b>` : 'not fitted'}</div></div>
+    <div class="blk"><div class="hd">Machine</div><div class="kv">Acorn Atom · <b>${ap.ramKB()}K</b> RAM (block zero, ${ap.cfg.text}K lower text, ${ap.cfg.video}K video) · ROMs: <b>${ap.sockets.filter(s => s.fitted).map(s => s.name).join(', ') || 'none'}</b>${ap.cfg.colour ? ' · colour board' : ''}</div></div>`;
+  if (html !== atSig) { atSig = html; $('atState').innerHTML = html; }
 }
-function renderPt() { syDrawDisp(); syDrawTerm(); syTermInfo(); renderSymState(); syTapeShow(); }
+function renderPt() {
+  atLatePump(); atTypePump(); atDraw();
+  $('atInfo').textContent = apOn() ? `${ap.ramKB()}K · ${ap.vdgModeName()}${atQueue.length ? ' · typing' : ''}` : 'no ROM';
+  renderAtomState(); atTapeShow();
+}
 // ---------- memory bitmap: every bit as a pixel, tinted by region ----------
 // Each byte is a row of 8 pixels (bit 7 on the left); each strip is one 256-byte page, top to bottom; a band holds
 // up to 32 pages (8K). The background of every byte is tinted by the region it belongs to (MM.regions, by address,
@@ -2197,104 +2142,92 @@ function mmDraw(force) {
 }
 
 // ---- the cassette deck ----
-let syTape = null, syTapeName = '', syRecording = false, syTapeMsg = '';
-function syTapeShow() {
-  const t = ap.tape, secs = c => (c / SYM.CPU_HZ).toFixed(1) + ' s';
-  if (t && ap.tapeDone()) { ap.stopTape(); syTapeMsg = syTapeName + ' played to the end'; }
+let atTape = null, atTapeName = '', atRecording = false, atTapeMsg = '';
+function atTapeShow() {
+  const t = ap.tape, secs = c => (c / ATOM.CPU_HZ).toFixed(1) + ' s';
+  if (t && ap.tapeDone()) { ap.stopTape(); atTapeMsg = atTapeName + ' played to the end'; }
   const playing = !!ap.tape;
-  $('syPlay').textContent = playing ? 'Stop' : 'Play'; $('syPlay').disabled = !syTape || syRecording;
-  $('syRec').textContent = syRecording ? 'Stop recording' : 'Record'; $('syRec').disabled = playing;
-  $('syTapeInfo').textContent = syRecording ? `recording · ${secs(ap.ct - ap.recAt)} · ${ap.rec.length.toLocaleString('en-AU')} changes` : playing ? `playing ${syTapeName} · ${secs(ap.ct - t.at)} of ${secs(t.len)}` : syTape ? `${syTapeMsg || syTapeName + ' in the deck'} · ${secs(syTape[syTape.length - 1] || 0)}` : 'no tape';
+  $('atPlay').textContent = playing ? 'Stop' : 'Play'; $('atPlay').disabled = !atTape || atRecording;
+  $('atRec').textContent = atRecording ? 'Stop recording' : 'Record'; $('atRec').disabled = playing;
+  $('atTapeInfo').textContent = atRecording ? `recording · ${secs(ap.ct - ap.recAt)} · ${ap.rec.length.toLocaleString('en-AU')} changes` : playing ? `playing ${atTapeName} · ${secs(ap.ct - t.at)} of ${secs(t.len)}` : atTape ? `${atTapeMsg || atTapeName + ' in the deck'} · ${secs(atTape[atTape.length - 1] || 0)}` : 'no tape';
 }
-function syInsert(edges, name, how) { syTape = edges; syTapeName = name; syTapeMsg = ''; if (ap.tape) ap.stopTape(); syMsg(how, 'ok'); syTapeShow(); }
-$('syTapeIn').onclick = () => $('syTapeFile').click();
-$('syTapeFile').onchange = () => {
-  const f = $('syTapeFile').files[0]; $('syTapeFile').value = ''; if (!f) return;
+function atInsert(edges, name, how) { atTape = edges; atTapeName = name; atTapeMsg = ''; if (ap.tape) ap.stopTape(); if (how) atMsg(how, 'ok'); atTapeShow(); }
+$('atTapeIn').onclick = () => $('atTapeFile').click();
+$('atTapeFile').onchange = () => {
+  const f = $('atTapeFile').files[0]; $('atTapeFile').value = ''; if (!f) return;
   f.arrayBuffer().then(buf => {
     const AC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     if (!AC) throw new Error('this browser cannot decode audio');
     return new AC(1, 1, 44100).decodeAudioData(buf);
   }).then(ab => {
-    const edges = symTapeFromSamples(ab.getChannelData(0), ab.sampleRate);
+    const edges = atomTapeFromSamples(ab.getChannelData(0), ab.sampleRate);
     if (edges.length < 100) throw new Error('there is no signal in it');
-    syInsert(edges, f.name, `${f.name} is in the deck (${ab.duration.toFixed(1)} s). Type L1 or L2 and the record's ID (keypad: LD 2, the ID, CR; terminal: L2 01), then press Play.`);
-  }).catch(e => syMsg(`${f.name} could not be played: ${e && e.message ? e.message : 'not an audio file this browser can decode'}.`, 'err'));
+    atInsert(edges, f.name, `${f.name} is in the deck (${ab.duration.toFixed(1)} s). Type LOAD "NAME" (or *LOAD "NAME", or *RUN "NAME"), press a key when PLAY TAPE appears, then press Play.`);
+  }).catch(e => atMsg(`${f.name} could not be played: ${e && e.message ? e.message : 'not an audio file this browser can decode'}.`, 'err'));
 };
-$('syTapeBin').onclick = () => $('syTapeBinFile').click();
-$('syTapeBinFile').onchange = () => {
-  const f = $('syTapeBinFile').files[0]; $('syTapeBinFile').value = ''; if (!f) return;
-  f.arrayBuffer().then(buf => {
-    const bytes = new Uint8Array(buf), addr = parseInt($('syBinAddr').value, 16);
-    if (!(addr >= 0 && addr < 0x10000) || !bytes.length || addr + bytes.length > 0x10000) { syMsg('Set the address it loads at (the "at" box, in hexadecimal).', 'err'); return; }
-    syInsert(symTapeHS(bytes, addr, 1, 6), f.name, `A high-speed tape of ${f.name} is in the deck (${bytes.length.toLocaleString('en-AU')} bytes for ${h4(addr)}h–${h4(addr + bytes.length - 1)}h, ID 01). Type L2 01 (keypad: LD 2, 0, 1, CR), then Play.`);
-  });
+$('atPlay').onclick = () => {
+  if (ap.tape) { ap.stopTape(); atTapeMsg = atTapeName + ' stopped'; }
+  else if (atTape) { ap.playTape(atTape, atTapeName); atTapeMsg = ''; atStart(); }
+  atTapeShow();
 };
-$('syPlay').onclick = () => {
-  if (ap.tape) { ap.stopTape(); syTapeMsg = syTapeName + ' stopped'; }
-  else if (syTape) { ap.playTape(syTape, syTapeName); syTapeMsg = ''; if (!running) startRun(); }
-  syTapeShow();
+$('atRec').onclick = () => {
+  if (!atRecording) { if (!atStart()) return; ap.startRec(); atRecording = true; atMsg('Recording the cassette output: type SAVE "NAME" and press a key when RECORD TAPE appears; press Stop recording when the > prompt comes back.'); atTapeShow(); return; }
+  const edges = ap.stopRec(); atRecording = false;
+  if (!edges || edges.length < 100) { atMsg('Nothing was recorded: the cassette output did not change.', 'err'); atTapeShow(); return; }
+  const fe = Float64Array.from(edges.map(c => c - edges[0])), name = `atom-tape-${benchStamp()}.wav`;
+  atInsert(fe, name, '');
+  atSaved(benchDownload(name, atomWavFromTape(fe), 'audio/wav'), n => `Recording saved as ${n} (${(fe[fe.length - 1] / ATOM.CPU_HZ).toFixed(1)} s); it is also in the deck, ready to play back.`);
 };
-$('syRec').onclick = () => {
-  if (!syRecording) { ap.startRec(); syRecording = true; if (!running) startRun(); syMsg('Recording the cassette output: save with S1 or S2 (terminal: S2 01,200,2FF for ID 01, 0200h to 02FFh), then Stop recording when SUPERMON shows its prompt again.'); syTapeShow(); return; }
-  const edges = ap.stopRec(); syRecording = false;
-  if (!edges || edges.length < 100) { syMsg('Nothing was recorded: the cassette output did not change.', 'err'); syTapeShow(); return; }
-  const fe = Float64Array.from(edges.map(c => c - edges[0])), name = `sym1-tape-${benchStamp()}.wav`;
-  syInsert(fe, name, '');
-  sySaved(benchDownload(name, symWavFromTape(fe), 'audio/wav'), n => `Recording saved as ${n} (${(fe[fe.length - 1] / SYM.CPU_HZ).toFixed(1)} s); it is also in the deck, ready to play back.`);
-};
-syTapeShow();
-// what the SYM-1 memory bitmap shows: the RAM, System RAM and each ROM that is fitted
+atTapeShow();
+// what the Atom's memory bitmap shows: block zero, the lower text space, the video RAM and each ROM fitted
 const MM = {
-  legend: { zp: ['zero page', '#8e6bbf'], mon: ['SUPERMON\'s zero page (00F8h–00FFh)', '#d0483f'], stack: ['stack', '#e07b39'], ram: ['RAM', '#8a8f98'], sys: ['System RAM: vectors and SUPERMON\'s variables', '#1fa3a3'], scope: ['System RAM: scope buffer', '#2e9e5b'] },
+  legend: { zp: ['zero page', '#8e6bbf'], stack: ['stack', '#e07b39'], vec: ['operating system vectors and workspace', '#d0483f'], ram: ['RAM', '#8a8f98'], text: ['BASIC program (from 2900h)', '#2e9e5b'], screen: ['text screen (8000h–81FFh)', '#1fa3a3'], gfx: ['graphics memory', '#3b7dd8'] },
   bands() {
-    const out = [{ label: `RAM 0000h-${h4(ap.ramKB * 1024 - 1)}h`, base: 0, bytes: ap.ramKB * 1024, read: x => ap.ram[x], cpu: true },
-      { label: 'System RAM A600h-A67Fh (the 6532\'s)', base: 0xA600, bytes: 0x80, read: x => ap.riot.ram[x & 0x7F], cpu: true }];
-    for (const s of ap.sockets) if (s.fitted) out.push({ label: `${s.name} ROM ${h4(s.addr)}h-${h4(s.addr + s.size - 1)}h`, base: s.addr, bytes: s.size, read: x => ap.rom[x], cpu: true });
+    const out = [{ label: 'Block zero 0000h-03FFh', base: 0, bytes: 0x400, read: x => ap.ram[x], cpu: true }];
+    if (ap.cfg.text) out.push({ label: `Lower text space 2800h-${h4(0x2800 + ap.cfg.text * 0x400 - 1)}h`, base: 0x2800, bytes: ap.cfg.text * 0x400, read: x => ap.ram[x], cpu: true });
+    out.push({ label: `Video RAM 8000h-${h4(0x8000 + ap.cfg.video * 0x400 - 1)}h`, base: 0x8000, bytes: ap.cfg.video * 0x400, read: x => ap.ram[x], cpu: true });
+    const R = { IC20: [['ROM IC20: BASIC C000h-CFFFh', 0xC000, 0], ['ROM IC20: operating system F000h-FFFFh', 0xF000, 0x1000]], IC21: [['ROM IC21 D000h-DFFFh', 0xD000, 0]], IC24: [['ROM IC24 A000h-AFFFh', 0xA000, 0]] };
+    for (const s of ap.sockets) if (s.fitted && R[s.name]) for (const [label, base, off] of R[s.name]) out.push({ label, base, bytes: 0x1000, read: x => s.data[off + x - base], cpu: true });
     return out;
   },
-  regions() { return [[0, 0xF8, 'zp'], [0xF8, 0x100, 'mon'], [0x100, 0x200, 'stack'], [0xA600, 0xA620, 'scope'], [0xA620, 0xA680, 'sys']]; },
+  regions() { return [[0, 0x100, 'zp'], [0x100, 0x200, 'stack'], [0x200, 0x400, 'vec'], [0x2900, 0x3C00, 'text'], [0x8000, 0x8200, 'screen'], [0x8200, 0x9800, 'gfx']]; },
   markers() { const cs = getComputedStyle(document.documentElement); return [[0x100 + cpu.s, cs.getPropertyValue('--sel').trim() || '#2a6fb0'], [cpu.pc, '#e0322d']]; }
 };
-// ---------- sound: the speaker on output 6 of U37, sampled as the machine runs ----------
-let syAudio = null, syAr = 0, syLast = 0, syHp = 0;
-const sySoundOn = () => $('sySound').checked;
-function syAudioStart() {
-  if (!sySoundOn()) return;
-  if (syAudio) { if (syAudio.state === 'suspended') syAudio.resume().catch(() => {}); return; }
+// ---------- sound: the loudspeaker on PC2, sampled as the machine runs ----------
+let atAudio = null, atAr = 0, atLast = 0, atHp = 0;
+const atSoundOn = () => $('atSound').checked;
+function atAudioStart() {
+  if (!atSoundOn()) return;
+  if (atAudio) { if (atAudio.state === 'suspended') atAudio.resume().catch(() => {}); return; }
   try {
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-    syAudio = new AC(); const node = syAudio.createScriptProcessor(1024, 0, 1);
+    atAudio = new AC(); const node = atAudio.createScriptProcessor(1024, 0, 1);
     node.onaudioprocess = e => {
-      const out = e.outputBuffer.getChannelData(0), live = running && runRate === 'real' && sySoundOn(), rate = ap.audioRate;
-      if (ap.aw - syAr > rate * 0.2 || ap.aw < syAr) syAr = Math.max(0, ap.aw - Math.round(rate * 0.06));
+      const out = e.outputBuffer.getChannelData(0), live = running && runRate === 'real' && atSoundOn(), rate = ap.audioRate;
+      if (ap.aw - atAr > rate * 0.2 || ap.aw < atAr) atAr = Math.max(0, ap.aw - Math.round(rate * 0.06));
       for (let i = 0; i < out.length; i++) {
-        if (live && syAr < ap.aw) syLast = ap.abuf[syAr++ & 32767]; else if (!live) { syLast = 0; syAr = ap.aw; }
-        syHp += (syLast - syHp) * 0.002; out[i] = syLast - syHp;
+        if (live && atAr < ap.aw) atLast = ap.abuf[atAr++ & 32767]; else if (!live) { atLast = 0; atAr = ap.aw; }
+        atHp += (atLast - atHp) * 0.002; out[i] = atLast - atHp;
       }
     };
-    node.connect(syAudio.destination); ap.audioRate = syAudio.sampleRate; syAr = ap.aw;
-  } catch (e) { syAudio = null; }
+    node.connect(atAudio.destination); ap.audioRate = atAudio.sampleRate; atAr = ap.aw;
+  } catch (e) { atAudio = null; }
 }
-// the bell from a real SYM-1 on the serial port: a short beep
-function syAudioBeep() {
-  if (!syReal || !sySoundOn()) return; syAudioStart(); if (!syAudio) return;
-  try { const o = syAudio.createOscillator(), g = syAudio.createGain(); o.frequency.value = 880; g.gain.value = 0.08; o.connect(g); g.connect(syAudio.destination); o.start(); o.stop(syAudio.currentTime + 0.12); } catch (e) {}
-}
-for (const ev of ['pointerdown', 'keydown']) window.addEventListener(ev, syAudioStart, { passive: true });
-$('sySound').onchange = () => { try { localStorage.setItem(SY_LS + 'sound', sySoundOn() ? '1' : '0'); } catch (e) {} if (sySoundOn()) syAudioStart(); else if (syAudio) syAudio.suspend().catch(() => {}); };
-try { if (localStorage.getItem(SY_LS + 'sound') === '0') $('sySound').checked = false; } catch (e) {}
+for (const ev of ['pointerdown', 'keydown']) window.addEventListener(ev, atAudioStart, { passive: true });
+$('atSound').onchange = () => { try { localStorage.setItem(AT_LS + 'sound', atSoundOn() ? '1' : '0'); } catch (e) {} if (atSoundOn()) atAudioStart(); else if (atAudio) atAudio.suspend().catch(() => {}); };
+try { if (localStorage.getItem(AT_LS + 'sound') === '0') $('atSound').checked = false; } catch (e) {}
 // ---------- memory chips: what this machine has, and what each pin's board net is doing ----------
 const MC = {
   m: ap,
   groups() {
-    const n = ap.ramKB * 2;
-    return [['RAM · two 2114s per 1K (bits 0–3 and 4–7)', [...Array(n).keys()]], ['ROM sockets P0–P3 (U20–U23)', [8, 9, 10, 11]]];
+    const fitted = [...Array(12).keys()].filter(k => ap.pairFitted(k)), chips = g => fitted.filter(k => ATOM_RAM[k][2] === g).flatMap(k => [2 * k, 2 * k + 1]);
+    return [['Block zero · IC51, IC52', chips('zero')], ['Lower text space · 2114 pairs from 2800h', chips('text')], ['Video RAM · 2114 pairs from 8000h', chips('video')], ['ROMs · IC20, IC21, IC24', [24, 25, 26]]];
   },
   tile(c, i) {
-    if (i < 8) return [c.id, '2114 · ' + h4(c.block * 0x400) + 'h · D' + c.nib + '–' + (c.nib + 3)];
-    const s = ap.sockets[i - 8]; return [c.id + ' ' + s.name, s.fitted ? c.part + ' · ' + h4(s.addr) + 'h' : 'empty'];
+    if (i < 24) return [c.id, '2114 · ' + h4(ATOM_RAM[c.block][1]) + 'h · D' + c.nib + '–' + (c.nib + 3)];
+    const s = ap.sockets[i - 24]; return [c.id, s.fitted ? c.part + ' · ' + s.addrs.map(h4).join('h, ') + 'h' : 'empty'];
   },
-  acc(i) { return i < 8 ? i >> 1 : i < 12 ? 4 + (i - 8) : -1; },
+  acc(i) { return i < 24 ? i >> 1 : i < 28 ? 12 + (i - 24) : -1; },
   bus() {
     const T = curT, A = T.a === null || T.a === 'z' || T.a === undefined ? null : ap.busA(T.a), D = T.d === null || T.d === undefined || T.d === 'z' ? null : T.d;
     return { A, D, rd: A !== null && T.rw === 1, wr: A !== null && T.rw === 0 };
@@ -2302,26 +2235,26 @@ const MC = {
   net(c, i, name, B) {
     const A = B.A, db = n => B.D === null ? 'z' : (B.D >> n) & 1;
     let m = /^A(\d+)$/.exec(name), d;
-    if (i < 8) {                         // 2114: A0-A9, CS' from U1, WE' (WRITE'), I/O1-I/O4 on the data bus
-      const sel = A !== null && A < ap.ramKB * 1024 && (A >> 10) === c.block;
+    if (i < 24) {                        // 2114: A0-A9, CS' from the decoders, WE', I/O1-I/O4 on the data bus
+      const sel = A !== null && ap.ramBank(A) === c.block && ap.pairFitted(c.block);
       if (m) return A === null ? 'z' : (A >> +m[1]) & 1;
       if ((d = /^I\/O(\d)$/.exec(name))) return sel ? db(c.nib + +d[1] - 1) : 'z';
       return name === 'CS' ? (sel ? 0 : 1) : name === 'WE' ? (sel && B.wr ? 0 : 1) : 1;
     }
-    {                                    // a ROM socket: CS' from U24 (POR' or its 2K blocks)
-      const s = ap.sockets[i - 8], sel = s.fitted && A !== null && (ap.por(A) && A >= 0x8000 ? i === 8 : A >= s.addr && A < s.addr + s.size);
-      if (m) return A === null ? 'z' : (A >> +m[1]) & 1;
-      if ((d = /^D(\d)$/.exec(name))) return sel && B.rd ? db(+d[1]) : 'z';
-      return name === 'CS' ? (sel ? 0 : 1) : name === 'CS2' ? 0 : 1;
+    {                                    // a ROM: selected by IC23 (74LS138) in its 4K blocks
+      const s = ap.sockets[i - 24], r = A !== null ? ap.romAt(A) : null, sel = s.fitted && r && r[0] === i - 24;
+      if (m) { if (A === null) return 'z'; const o = r && sel ? r[1] : A & 0xFFF; return (o >> +m[1]) & 1; }
+      if ((d = /^O?D?(\d)$/.exec(name))) return sel && B.rd ? db(+d[1]) : 'z';
+      return /CS|CE|OE/.test(name) ? (sel && B.rd ? 0 : 1) : 1;
     }
   }
 };
-// what some pins are wired to (Peck's IC interconnect listing)
-const SY_PIN_TIPS = {};
-for (const p of ap.ramPairs) for (const c of p) { SY_PIN_TIPS[c.id + '.CS'] = `CS': output ${c.block} of the 74LS138 at U1`; SY_PIN_TIPS[c.id + '.WE'] = c.block ? `WE': WRITE' through U4 (write protect from VIA 3 PA${c.block}, with its jumper)` : 'WE\': WRITE\' (this pair cannot be write protected: the stack is here)'; }
-for (const c of ap.romChips) { SY_PIN_TIPS[c.id + '.CS'] = 'CS: from U24 (7408), which ANDs the 2K block decoders U10/U11 with POR\''; SY_PIN_TIPS[c.id + '.CS2'] = 'CS2: grounded'; }
+// what some pins are wired to (the circuit diagram)
+const AT_PIN_TIPS = {};
+for (const p of ap.ramPairs) for (const c of p) { const g = ATOM_RAM[c.block][2]; AT_PIN_TIPS[c.id + '.CS'] = g === 'zero' ? 'CS\': block zero\'s select (0000h-03FFh)' : g === 'text' ? 'CS\': from IC6 (74LS138), the lower text space decoder' : 'CS\': from IC30 (74LS138), the video RAM decoder'; AT_PIN_TIPS[c.id + '.WE'] = 'WE\': the 6502\'s write line'; }
+for (const c of ap.romChips) { AT_PIN_TIPS[c.id + '.CS'] = 'CS: from IC23 (74LS138), the 4K block decoder'; }
 // ---------- the processor's pins take faults too ----------
-const CPU_FAULT_PINS = ['A0', 'A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9', 'A10', 'A11', 'A12', 'A13', 'A14', 'A15', 'D0', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'RW', 'SYNC', 'RDY', 'IRQ', 'NMI', 'SO', 'RES'], MCCPU = ap.chips.indexOf(ap.chipById['U5']);
+const CPU_FAULT_PINS = ['A0', 'A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9', 'A10', 'A11', 'A12', 'A13', 'A14', 'A15', 'D0', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'RW', 'SYNC', 'RDY', 'IRQ', 'NMI', 'SO', 'RES'], MCCPU = ap.chips.indexOf(ap.chipById['IC22']);
 let cpuFaultsDone = false;
 function cpuFaultPins() {
   cpuFaultsDone = true; const fig = $('cpuFig');
@@ -2333,7 +2266,7 @@ function cpuFaultPins() {
       g.insertBefore(ring, g.firstChild); g.insertBefore(hit, g.firstChild);
       g.classList.add('input'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
     }
-    g.querySelector('title').textContent = `${ap.chipName('U5')} pin ${name}: click for its fault menu`;
+    g.querySelector('title').textContent = `${ap.chipName('IC22')} pin ${name}: click for its fault menu`;
     g.addEventListener('click', ev => { ev.stopPropagation(); mcMenu(name, ev, MCCPU, fig); });
     g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const r = g.getBoundingClientRect(); mcMenu(name, { clientX: r.left, clientY: r.top }, MCCPU, fig); } });
   }
@@ -2342,8 +2275,8 @@ function cpuFaultPins() {
 }
 function cpuFaultRender() {
   if (!cpuFaultsDone && pinEls['PHI0']) cpuFaultPins();
-  const zf = ap.chipById['U5'].f; for (const name of CPU_FAULT_PINS.concat(['PHI0'])) { const g = pinEls[name].g, f = name in zf; g.classList.toggle('forced', f); g.classList.toggle('fz', f && zf[name] === 'z'); }
-  $('cpuFaults').textContent = ap.chipFaults('U5').join(' · ');
+  const zf = ap.chipById['IC22'].f; for (const name of CPU_FAULT_PINS.concat(['PHI0'])) { const g = pinEls[name].g, f = name in zf; g.classList.toggle('forced', f); g.classList.toggle('fz', f && zf[name] === 'z'); }
+  $('cpuFaults').textContent = ap.chipFaults('IC22').join(' · ');
 }
 // ---------- memory chips: tiles, a live pinout of the selected chip, and pin faults ----------
 // The page supplies MC: { m (the machine: chips, acc, faulty), groups(), tile(c, i), acc(i), bus(), net(c, i, name, B) }.
@@ -2376,7 +2309,7 @@ function mcDraw() {
     const nm = svg('text', { class: 'nm', x: left ? sx - 8 : sx + 34, y, 'text-anchor': left ? 'end' : 'start' }, g);
     const label = name === 'PHI2' ? 'φ2' : name;
     if (MEM_ACTIVE_LOW.has(name)) { const ov = svg('tspan', { class: 'ov' }, nm); ov.textContent = label; } else nm.textContent = label;
-    const title = svg('title', {}, g); title.textContent = (kind === 'i' ? `${ap.chipName(c.id)} pin ${n}, ${label}: click for its fault menu` : `${ap.chipName(c.id)} pin ${n}, ${label}`) + (SY_PIN_TIPS[c.id + '.' + name] ? '. ' + SY_PIN_TIPS[c.id + '.' + name] : '');
+    const title = svg('title', {}, g); title.textContent = (kind === 'i' ? `${ap.chipName(c.id)} pin ${n}, ${label}: click for its fault menu` : `${ap.chipName(c.id)} pin ${n}, ${label}`) + (AT_PIN_TIPS[c.id + '.' + name] ? '. ' + AT_PIN_TIPS[c.id + '.' + name] : '');
     if (kind === 'i') {
       g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
       g.addEventListener('click', ev => mcMenu(name, ev));
@@ -2479,14 +2412,13 @@ try { savedHex = localStorage.getItem(LS + 'hex'); savedAsm = localStorage.getIt
 $('hexIn').value = savedHex || SAMPLE;
 $('asmIn').value = savedAsm || SAMPLE_ASM;
 setMode(savedMode === 'hex' ? 'hex' : 'asm');
-{ const ls = k => { try { return localStorage.getItem(SY_LS + k); } catch (e) { return null; } };
-  for (const s of ['P0', 'P1', 'P2', 'P3']) { const d = ls('rom.' + s); if (!d) continue; try { const o = JSON.parse(d), b = syUn64(o.data); if ((b.length === 2048 || b.length === 4096) && syAddrOk(o.addr, b.length)) syRoms[s] = { name: String(o.name), label: String(o.label || o.name), addr: o.addr, bytes: b }; } catch (e) {} }
-  { const k = ls('ram'), b = ls('baud'); if (['1', '2', '3', '4'].includes(k)) $('syRam').value = k; if (SYM_BAUDS.map(String).includes(b)) { $('syBaud').value = b; ap.baud = +b; } }
-  { try { const j = JSON.parse(ls('jumpers') || '{}'); if ('MM' in j) $('syJMM').checked = !!j.MM; $('syJWX').checked = !!j.WX; $('syJWP').checked = !!j.WP; $('syVia2').checked = !!j.via2; } catch (e) {} }
-  syJumpers();
-  window.symBench = { ap };      // for testing from the browser console
-  if (syFit()) { syMsg('SYM-1 ROMs loaded from this browser. Press a key on the keypad, or type Q in the terminal to log on.'); syPowerOn(); }
-  else { resetCPU(true); syNoRom(); render(); } }
+{ const ls = k => { try { return localStorage.getItem(AT_LS + k); } catch (e) { return null; } };
+  for (const s of ['IC20', 'IC21', 'IC24']) { const d = ls('rom.' + s); if (!d) continue; try { const o = JSON.parse(d), b = atUn64(o.data); if (b.length === ap.sockets.find(x => x.name === s).size) atRoms[s] = { name: String(o.name), label: String(o.label || o.name), bytes: b }; } catch (e) {} }
+  { try { const c = JSON.parse(ls('config') || '{}'); if ('text' in c) $('atText').value = String(c.text); if ('video' in c) $('atVideo').value = String(c.video); if ('via' in c) $('atVia').checked = !!c.via; if ('colour' in c) $('atColour').checked = !!c.colour; if (c.pal === 'pal' || c.pal === 'rgb') $('atPal').value = c.pal; } catch (e) {} }
+  atConfig();
+  window.atomBench = { ap };      // for testing from the browser console
+  if (atFit()) { atMsg('Atom ROMs loaded from this browser.'); atPowerOn(); }
+  else { resetCPU(true); atNoRom(); render(); } }
 })();
 </script>
 </html>
