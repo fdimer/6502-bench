@@ -461,7 +461,7 @@ table.mem td.b.mw { box-shadow: inset 0 0 0 1.5px var(--warn); }
         </div>
         <div class="msg" id="atMsg"></div>
         <div class="ptsockets atsockets" id="atSockets" aria-label="ROM sockets"></div>
-        <p class="hint">Click the screen and type: letters, digits and punctuation go to the Atom as its own keys (with its SHIFT where the Atom needs it, so " is SHIFT 2 as on the Atom). Enter is RETURN, Backspace DEL, Esc ESC, Tab COPY, Caps Lock LOCK, Ctrl CTRL, the arrows the cursor keys (↔ and ↕, with SHIFT for left and up), Alt REPT and F12 BREAK. The keys under the screen are the Atom's own: click them, or hold one down. Type it types a listing for you at the Atom's pace. The cassette plays a recording into the cassette input: type LOAD "NAME" (or *LOAD), press Play, then a key when PLAY TAPE appears. Record catches the cassette output while you SAVE "NAME" and gives it to you as a WAV file. Load ROM folder recognises abasic.ic20, afloat.ic21 and the Program Power Toolbox by their contents. The ROMs are not included; your browser keeps them once loaded.</p>
+        <p class="hint">Click the screen and type: letters, digits and punctuation go to the Atom as its own keys (with its SHIFT where the Atom needs it, so " is SHIFT 2 as on the Atom). Enter is RETURN, Backspace DEL, Esc ESC, Tab COPY, Caps Lock LOCK, Ctrl CTRL, the arrows the cursor keys (↔ moves right and ↕ up; with SHIFT, left and down), Alt REPT and F12 BREAK. The keys under the screen are the Atom's own: click them, or hold one down. Type it types a listing for you at the Atom's pace. The cassette plays a recording into the cassette input: type LOAD "NAME" (or *LOAD), press Play, then a key when PLAY TAPE appears. Record catches the cassette output while you SAVE "NAME" and gives it to you as a WAV file. Load ROM folder recognises abasic.ic20, afloat.ic21 and the Program Power Toolbox by their contents. The ROMs are not included; your browser keeps them once loaded.</p>
       </section>
 
       <section class="panel" id="pMemChips">
@@ -1805,7 +1805,7 @@ function atDraw(force) {
 const AT_SHIFTED = { '!': '1', '"': '2', '#': '3', '$': '4', '%': '5', '&': '6', "'": '7', '(': '8', ')': '9', '=': '-', '*': ':', '+': ';', '<': ',', '>': '.', '?': '/' };
 const AT_PLAIN = new Set('0123456789-:;,./@\\[]'.split(''));
 const AT_PCCODES = { Enter: 'RETURN', NumpadEnter: 'RETURN', Backspace: 'DEL', Escape: 'ESC', Tab: 'COPY', CapsLock: 'LOCK', ControlLeft: 'CTRL', ControlRight: 'CTRL', AltLeft: 'REPT', AltRight: 'REPT', F12: 'BREAK' };
-const AT_ARROWS = { ArrowRight: ['↔', false], ArrowLeft: ['↔', true], ArrowDown: ['↕', false], ArrowUp: ['↕', true] };
+const AT_ARROWS = { ArrowRight: ['↔', false], ArrowLeft: ['↔', true], ArrowUp: ['↕', false], ArrowDown: ['↕', true] };   // the Atom's cursor keys: ↔ right and ↕ up, with SHIFT left and down
 // a character to [Atom key, SHIFT needed?]; null if the Atom has no key for it
 function atCharKey(ch) {
   if (ch === ' ') return ['SPACE', false];
