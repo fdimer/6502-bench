@@ -27,10 +27,24 @@ const OPS6502 = new Array(256).fill(null);
     'DEC zp': 0xC6, 'DEC zpx': 0xD6, 'DEC abs': 0xCE, 'DEC abx': 0xDE, 'INC zp': 0xE6, 'INC zpx': 0xF6, 'INC abs': 0xEE, 'INC abx': 0xFE
   };
   for (const k in list) { const [m, mode] = k.split(' '); OPS6502[list[k]] = [m, mode]; }
+  // The undocumented opcodes of the NMOS 6502, under their usual names; the third entry marks them. Most are two
+  // documented instructions run together by the decoding: SLO is ASL then ORA, RLA is ROL then AND, SRE is LSR then
+  // EOR, RRA is ROR then ADC, DCP is DEC then CMP, ISC is INC then SBC, LAX loads A and X, SAX stores A AND X.
+  // The twelve opcodes not listed (x2 in most columns) stop the processor until it is reset.
+  const u = (m, mode, ...ops) => { for (const op of ops) OPS6502[op] = [m, mode, true]; };
+  const rmw = { zp: 0x07, zpx: 0x17, abs: 0x0F, abx: 0x1F, aby: 0x1B, izx: 0x03, izy: 0x13 };
+  for (const [m, base] of [['SLO', 0x00], ['RLA', 0x20], ['SRE', 0x40], ['RRA', 0x60], ['DCP', 0xC0], ['ISC', 0xE0]]) for (const mode in rmw) u(m, mode, base + rmw[mode]);
+  u('LAX', 'zp', 0xA7); u('LAX', 'zpy', 0xB7); u('LAX', 'abs', 0xAF); u('LAX', 'aby', 0xBF); u('LAX', 'izx', 0xA3); u('LAX', 'izy', 0xB3);
+  u('SAX', 'zp', 0x87); u('SAX', 'zpy', 0x97); u('SAX', 'abs', 0x8F); u('SAX', 'izx', 0x83);
+  u('NOP', 'imp', 0x1A, 0x3A, 0x5A, 0x7A, 0xDA, 0xFA); u('NOP', 'imm', 0x80, 0x82, 0x89, 0xC2, 0xE2); u('NOP', 'zp', 0x04, 0x44, 0x64);
+  u('NOP', 'zpx', 0x14, 0x34, 0x54, 0x74, 0xD4, 0xF4); u('NOP', 'abs', 0x0C); u('NOP', 'abx', 0x1C, 0x3C, 0x5C, 0x7C, 0xDC, 0xFC);
+  u('ANC', 'imm', 0x0B, 0x2B); u('ALR', 'imm', 0x4B); u('ARR', 'imm', 0x6B); u('SBX', 'imm', 0xCB); u('SBC', 'imm', 0xEB); u('LAS', 'aby', 0xBB);
+  // these depend on analogue effects inside the chip; they are given their usual behaviour, which the tests record
+  u('ANE', 'imm', 0x8B); u('LXA', 'imm', 0xAB); u('SHA', 'aby', 0x9F); u('SHA', 'izy', 0x93); u('SHX', 'aby', 0x9E); u('SHY', 'abx', 0x9C); u('TAS', 'aby', 0x9B);
 })();
 const MODE_LEN = { imp: 1, acc: 1, imm: 2, zp: 2, zpx: 2, zpy: 2, abs: 3, abx: 3, aby: 3, izx: 2, izy: 2, ind: 3, rel: 2 };
-const READ_OPS = new Set(['LDA', 'LDX', 'LDY', 'EOR', 'AND', 'ORA', 'ADC', 'SBC', 'CMP', 'CPX', 'CPY', 'BIT']);
-const WRITE_OPS = new Set(['STA', 'STX', 'STY']);
+const READ_OPS = new Set(['LDA', 'LDX', 'LDY', 'EOR', 'AND', 'ORA', 'ADC', 'SBC', 'CMP', 'CPX', 'CPY', 'BIT', 'NOP', 'LAX', 'LAS', 'ANC', 'ALR', 'ARR', 'SBX', 'ANE', 'LXA']);
+const WRITE_OPS = new Set(['STA', 'STX', 'STY', 'SAX', 'SHA', 'SHX', 'SHY', 'TAS']);
 const RMW_OPS = new Set(['ASL', 'LSR', 'ROL', 'ROR', 'INC', 'DEC']);
 const sgn8 = v => (v & 0x80) ? v - 256 : v;
 
@@ -98,6 +112,25 @@ class M6502 {
       case 'ADC': this.adc(v); break; case 'SBC': this.sbc(v); break;
       case 'CMP': this.cmp(this.a, v); break; case 'CPX': this.cmp(this.x, v); break; case 'CPY': this.cmp(this.y, v); break;
       case 'BIT': this.p = (this.p & ~(P_N | P_V | P_Z)) | (v & 0xC0) | ((this.a & v) ? 0 : P_Z); break;
+      // undocumented
+      case 'NOP': break;
+      case 'LAX': this.a = this.x = this.nz(v); break;
+      case 'LAS': this.a = this.x = this.s = this.nz(v & this.s); break;
+      case 'ANC': this.a = this.nz(this.a & v); this.p = (this.p & ~P_C) | (this.a >> 7); break;
+      case 'ALR': { const t = this.a & v; this.p = (this.p & ~P_C) | (t & 1); this.a = this.nz(t >> 1); break; }
+      case 'ARR': {      // AND, then a rotate right that goes through the adder: C and V come out of bits 6 and 5, and decimal mode adjusts the result
+        const t = this.a & v, c = this.p & P_C; let r = (t >> 1) | (c << 7);
+        if (this.p & P_D) {
+          this.p = (this.p & ~(P_N | P_V | P_Z | P_C)) | (c ? P_N : 0) | (r ? 0 : P_Z) | (((t ^ r) & 0x40) ? P_V : 0);
+          if ((t & 0x0F) + (t & 0x01) > 5) r = (r & 0xF0) | ((r + 6) & 0x0F);
+          if ((t & 0xF0) + (t & 0x10) > 0x50) { r = (r + 0x60) & 0xFF; this.p |= P_C; }
+          this.a = r;
+        } else { this.a = this.nz(r); this.p = (this.p & ~(P_C | P_V)) | ((r >> 6) & 1) | ((((r >> 6) ^ (r >> 5)) & 1) ? P_V : 0); }
+        break;
+      }
+      case 'SBX': { const t = (this.a & this.x) - v; this.p = (this.p & ~P_C) | (t >= 0 ? P_C : 0); this.x = this.nz(t & 0xFF); break; }
+      case 'ANE': this.a = this.nz((this.a | 0xEE) & this.x & v); break;
+      case 'LXA': this.a = this.x = this.nz((this.a | 0xEE) & v); break;
     }
   }
   rmwOp(m, v) {
@@ -109,10 +142,17 @@ class M6502 {
       case 'ROR': r = (v >> 1) | ((this.p & P_C) << 7); this.p = (this.p & ~P_C) | (v & 1); break;
       case 'INC': r = (v + 1) & 0xFF; break;
       case 'DEC': r = (v - 1) & 0xFF; break;
+      // undocumented: the shift or count goes to memory, and its result goes on into the accumulator's instruction
+      case 'SLO': this.p = (this.p & ~P_C) | (v >> 7); r = (v << 1) & 0xFF; this.a = this.nz(this.a | r); return r;
+      case 'RLA': r = ((v << 1) | (this.p & P_C)) & 0xFF; this.p = (this.p & ~P_C) | (v >> 7); this.a = this.nz(this.a & r); return r;
+      case 'SRE': this.p = (this.p & ~P_C) | (v & 1); r = v >> 1; this.a = this.nz(this.a ^ r); return r;
+      case 'RRA': r = (v >> 1) | ((this.p & P_C) << 7); this.p = (this.p & ~P_C) | (v & 1); this.adc(r); return r;
+      case 'DCP': r = (v - 1) & 0xFF; this.cmp(this.a, r); return r;
+      case 'ISC': r = (v + 1) & 0xFF; this.sbc(r); return r;
     }
     return this.nz(r);
   }
-  storeVal(m) { return m === 'STA' ? this.a : m === 'STX' ? this.x : this.y; }
+  storeVal(m) { return m === 'STA' ? this.a : m === 'STX' ? this.x : m === 'SAX' ? this.a & this.x : this.y; }
   branchTaken(m) {
     const p = this.p;
     switch (m) {
@@ -230,6 +270,13 @@ class M6502 {
         const t = lo + (mode === 'abx' ? this.x : this.y);
         addr = ((hi << 8) + t) & 0xFFFF;
         if (t > 0xFF || kind !== 'r') this.rd((hi << 8) | (t & 0xFF), true);
+        if (m === 'SHA' || m === 'SHX' || m === 'SHY' || m === 'TAS') {
+          // the value stored is ANDed with the address's high byte plus one, and when the index carries into the
+          // high byte that same value replaces it
+          if (m === 'TAS') this.s = this.a & this.x;
+          const v = (m === 'SHA' ? this.a & this.x : m === 'SHX' ? this.x : m === 'SHY' ? this.y : this.s) & ((hi + 1) & 0xFF);
+          this.wr(t > 0xFF ? (v << 8) | (t & 0xFF) : addr, v); return;
+        }
         break;
       }
       case 'izx': { const p = next(); this.rd(p, true); const q = (p + this.x) & 0xFF; const lo = this.rd(q), hi = this.rd((q + 1) & 0xFF); addr = (hi << 8) | lo; break; }
@@ -246,7 +293,7 @@ const h4 = v => v.toString(16).toUpperCase().padStart(4, '0');
 function disasm(read, addr) {
   const op = read(addr & 0xFFFF), e = OPS6502[op];
   if (!e) return { len: 1, text: '???', bad: true };
-  const [m, mode] = e, len = MODE_LEN[mode];
+  const [m, mode] = e, len = MODE_LEN[mode], undoc = !!e[2];
   const b1 = read((addr + 1) & 0xFFFF), b2 = read((addr + 2) & 0xFFFF), w = '$' + h4((b2 << 8) | b1), z = '$' + h2(b1);
   let o;
   switch (mode) {
@@ -256,7 +303,7 @@ function disasm(read, addr) {
     case 'izx': o = '(' + z + ',X)'; break; case 'izy': o = '(' + z + '),Y'; break; case 'ind': o = '(' + w + ')'; break;
     case 'rel': o = '$' + h4((addr + 2 + sgn8(b1)) & 0xFFFF); break;
   }
-  return { len, text: o ? m + ' ' + o : m };
+  return undoc ? { len, text: o ? m + ' ' + o : m, undoc } : { len, text: o ? m + ' ' + o : m };
 }
 
 if (typeof module !== 'undefined') module.exports = { M6502, OPS6502, MODE_LEN, disasm, h2, h4 };
