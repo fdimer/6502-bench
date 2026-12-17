@@ -807,7 +807,7 @@ function eventText(ev, text) {
   if (ev === 'RESET') return 'Reset sequence (vector FFFCh)';
   if (ev === 'NMI') return 'NMI response (vector FFFAh)';
   if (ev === 'IRQ') return 'IRQ response (vector FFFEh)';
-  if (ev === 'JAM') return text + ': undocumented opcode, CPU jammed';
+  if (ev === 'JAM') return text + ': an opcode that halts the processor, CPU jammed';
   return text;
 }
 function beginInstruction() {
@@ -852,7 +852,7 @@ function describeInputs() {
   if (ap.held()) return setStatus('Processor held: ' + ap.held(), true);
   if (pins.res === 0) return setStatus('Held in reset (/RES low)', true);
   if (curT.waitIns && pins.rdy === 0) return setStatus('Stopped by RDY low on a read cycle', true);
-  if (cpu.jammed) return setStatus('CPU jammed on an undocumented opcode at ' + h4(cpu.pc) + 'h: press Reset CPU or pulse /RES', true);
+  if (cpu.jammed) return setStatus('CPU jammed on a halting opcode at ' + h4(cpu.pc) + 'h: press Reset CPU or pulse /RES', true);
   if (running) return setStatus('Running', false, true);
   setStatus('Ready');
 }

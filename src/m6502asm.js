@@ -6,7 +6,8 @@
 // ORG / *=, EQU / =, BYTE DB DFB TEXT ASCII, WORD DW, DS RES, END.
 const ASM_OPS = (() => {
   const t = new Map();
-  OPS6502.forEach((e, op) => { if (e) t.set(e[0] + ' ' + e[1], op); });
+  OPS6502.forEach((e, op) => { if (e && !(e[2] && t.has(e[0] + ' ' + e[1]))) t.set(e[0] + ' ' + e[1], op); });      // documented opcodes first; of several undocumented ones the lowest
+  OPS6502.forEach((e, op) => { if (e && !e[2]) t.set(e[0] + ' ' + e[1], op); });
   return t;
 })();
 const MNEMONICS = new Set(OPS6502.filter(Boolean).map(e => e[0]));
