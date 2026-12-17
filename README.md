@@ -43,13 +43,13 @@ To get a single self-contained file instead, run `python build.py`, which writes
 | `src/m6502asm.js` | Two-pass assembler |
 | `build.py` | Writes `6502-bench-standalone.html`, one file with everything inlined (`python build.py`) |
 | `tests/functional-test.js` | Runs Klaus Dormann's 6502 functional test |
-| `tests/singlestep-test.js` | Checks every documented opcode, cycle by cycle, against Tom Harte's SingleStepTests |
+| `tests/singlestep-test.js` | Checks every opcode, documented and undocumented, cycle by cycle, against Tom Harte's SingleStepTests |
 | `tests/asm-test.js` | Round-trips all 151 documented opcodes through the disassembler and assembler |
 
 ## Verification
 
 - **Klaus Dormann's functional test** passes, decimal mode included: the success trap at 3469h is reached after 96,241,364 cycles, the published figure for this test.
-- **SingleStepTests**: all 1,510,000 cases for the 151 documented opcodes match the real chip, including the address, data and read/write of every bus cycle and the NMOS decimal-mode flags.
+- **SingleStepTests**: all 2,440,000 cases for 244 opcodes match the real chip, including the address, data and read/write of every bus cycle and the NMOS decimal-mode flags. That is the 151 documented opcodes and the 93 undocumented ones that do something (SLO, RLA, SRE, RRA, SAX, LAX, DCP, ISC, the extra NOPs and the rest), which the assembler and disassembler also know by their usual names.
 - **Assembler**: all 151 documented opcodes assemble to the expected bytes.
 
 ## Running the tests
@@ -67,7 +67,7 @@ node tests/singlestep-test.js path/to/65x02/6502/v1
 
 ## Known limitations
 
-- Undocumented (illegal) opcodes are not emulated: the CPU stops ("jammed") and the disassembly shows `???`. Reset to recover.
+- The twelve opcodes that halt a real NMOS 6502 stop this one too ("jammed"): the disassembly shows `???`, and Reset recovers. The few undocumented opcodes whose results depend on analogue effects in the chip (ANE, LXA, SHA, SHX, SHY, TAS) behave as the SingleStepTests record them.
 - During clock stepping, registers and memory update together at the end of each instruction, not partway through it. Bus activity on the pins is exact for every cycle.
 - RDY holds the read cycle in place, but the value read is the one present when the instruction started.
 - Interrupts are taken at instruction boundaries. The rare hardware quirks (an NMI hijacking a BRK, the extra delay after a taken branch that doesn't cross a page) are not modelled.

@@ -1,4 +1,4 @@
-// Checks every documented opcode against Tom Harte's SingleStepTests (65x02/6502/v1):
+// Checks every opcode, documented and undocumented (all but the twelve that stop the processor), against Tom Harte's SingleStepTests (65x02/6502/v1):
 // registers, memory and every bus cycle (address, data, read/write), dummy accesses included.
 // Get the JSON files from https://github.com/SingleStepTests/65x02 (folder 6502/v1).
 // Usage: node tests/singlestep-test.js path/to/6502/v1
@@ -26,5 +26,5 @@ for (let op = 0; op < 256; op++) {
   total += tests.length; failed += bad;
   if (bad) console.log(`${OPS6502[op].join(' ')} (${op.toString(16)}): ${bad} failures, e.g. ${first}`);
 }
-console.log(`${total} tests across 151 opcodes, ${failed} failures`);
+console.log(`${total} tests across ${OPS6502.filter(Boolean).length} opcodes, ${failed} failures`);
 process.exit(failed ? 1 : 0);
