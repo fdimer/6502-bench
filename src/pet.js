@@ -99,6 +99,7 @@ class PETMachine {
     this.acc = new Uint32Array(15);          // accesses: 0, 1 the RAM banks; 2 screen RAM; 3-9 the ROM sockets UD3-UD9; 10 the character generator; 12-14 PIA 1, PIA 2, VIA
     this.faulty = false;
     this.pia1.onPA = () => this.scanKeys();
+    this.tapeBuild();                                     // the cassette unit: see pettape.js
     this.reset();
   }
   setRam(kb) { this.ramSize = kb * 1024; }
@@ -211,7 +212,7 @@ class PETMachine {
     const rs = c => !c || !('RESET' in c.f) || c.lv.RESET === 0;
     if (rs(this.pia1C)) this.pia1.reset(); if (rs(this.pia2C)) this.pia2.reset(); if (rs(this.viaC)) this.via.reset();
     // inputs as they sit with nothing plugged in: cassette switches open, IEEE-488 lines released, diagnostic jumper out
-    this.pia1.inA = 0xFF; this.pia2.inA = 0xFF; this.pia2.inB = 0xFF; this.via.inA = 0xFF; this.via.inB = 0xFF;
+    this.pia1.inA = this.deck && this.deck.key ? 0xEF : 0xFF; this.pia2.inA = 0xFF; this.pia2.inB = 0xFF; this.via.inA = 0xFF; this.via.inB = 0xFF;
     this.t = 0; this.line = 0; this.nextLine = PET.LINE_T; this.frames = 0; this.irqs = 0;
     this.setVideoOn(1); this.scanKeys();
     this.cpu.reset();
@@ -313,6 +314,7 @@ class PETMachine {
   afterStep(cyc) {
     const n = cyc.length; this.t += n; if (!this.ioF || !('PHI2' in this.viaC.lv)) this.via.tick(n);      // the VIA's timers run on its clock
     if (this.cpu.lastEvent === 'IRQ') this.irqs++;
+    if (this.deck.moving) this.tapeRun();
     if (this.audioRate) { this.audioT += n * this.audioRate; while (this.audioT >= PET.CPU_HZ) { this.audioT -= PET.CPU_HZ; this.abuf[this.aw++ & 32767] = this.via.cb2() ? 0.3 : 0; } }
     while (this.t >= this.nextLine) {
       this.nextLine += PET.LINE_T; this.line++;
@@ -379,5 +381,5 @@ class PETMachine {
     return { ok: true, addr, end, basic: addr === 0x0401 };
   }
 }
-Object.assign(PETMachine.prototype, BOARD_FAULTS);
+Object.assign(PETMachine.prototype, BOARD_FAULTS, PET_TAPE_MIX);
 if (typeof module !== 'undefined') module.exports = { PETMachine, PET, PET_KEYS, PET_SOCKETS, PET_TOKENS };

@@ -1,7 +1,7 @@
 // PET model checks with a synthetic ROM (no Commodore code): node tests/pet-test.js
 const fs = require('fs'), path = require('path');
 const src = f => fs.readFileSync(path.join(__dirname, '..', 'src', f), 'utf8').replace(/if \(typeof module[^\n]*/, '');
-const T = {}; eval(['m6502core.js', 'm6502asm.js', 'm6821.js', 'm6522.js', 'memchips.js', 'pet.js'].map(src).join('\n') + '\nT.assemble=assemble;T.PETMachine=PETMachine;T.PET=PET;T.M6522=M6522;');
+const T = {}; eval(['m6502core.js', 'm6502asm.js', 'm6821.js', 'm6522.js', 'memchips.js', 'pettape.js', 'pet.js'].map(src).join('\n') + '\nT.assemble=assemble;T.PETMachine=PETMachine;T.PET=PET;T.M6522=M6522;');
 let fails = 0; const ok = (c, m) => { if (!c) { fails++; console.log('FAIL', m); } else console.log('ok  ', m); };
 // A stand-in kernal: enables the retrace interrupt on PIA 1 CB1, puts "A" on the screen, then scans keyboard row 6.
 const r = T.assemble(`
@@ -93,4 +93,23 @@ ok(res.ok && res.basic && m.ram[0x0401] === 0x07 && (m.ram[0x2A] | m.ram[0x2B] <
   q.setPinFault('UC5', 'CB2', 0); q.via.write(11, 0x10); q.via.write(8, 2); q.via.write(10, 0x0F); q.via.tick(200); ok(q.via.cb2() === 0, 'VIA CB2 stuck low: no sound'); q.clearFaults();
   q.setPinFault('UC5', 'PHI2', 'z'); const t1 = q.via.t1; q.afterStep([1, 1, 1]); ok(q.via.t1 === t1, 'VIA with no clock: its timers stop'); q.clearFaults();
   ok(!q.ioF && q.faultList().length === 0, 'all cleared'); }
+// the cassette unit: a program out as pulses and back through the recorder's decoder (no ROM needed)
+{ const q = new T.PETMachine(); q.reset(); const prg = Uint8Array.from([0x01, 0x04, ...Array.from({ length: 300 }, (_, i) => (i * 7 + 3) & 0xFF)]);
+  const P = q.prgPulses(prg, 'test');
+  ok(P.length === 0x6A00 + 0x1A00 + 2 * 2 + 2 * 79 + 20 * (2 * (9 + 192 + 1) + 2 * (9 + 300 + 1)), 'a 300-byte program is ' + P.length + ' pulses: two leaders, each block twice, twenty pulses a byte');
+  ok(P[0] === 352 && P[0x6A00] === 672 && P[0x6A00 + 1] === 512, 'a leader of short pulses, then the first byte marker: long, medium');
+  // 89h = 10001001: bits least significant first 1,0,0,1,0,0,0,1, then parity 0 (three 1s already odd)
+  ok(Array.from(P.subarray(0x6A00 + 2, 0x6A00 + 20)).map(v => v === 512 ? 'M' : 'S').join('') === 'MSSMSMMSSMSMSMMSSM', 'the first countdown byte, 89h, with its parity bit');
+  const B = q.recDecode(P); ok(B.length === 2 && B[0].length === 192 && B[0][0] === 1 && B[0][1] === 0x01 && B[0][2] === 0x04 && B[0][3] === 0x2D && B[0][4] === 0x05 && String.fromCharCode(...B[0].slice(5, 9)) === 'TEST', 'decoded: a 192-byte header with the start, the end plus one and the name');
+  ok(B[1].length === 300 && B[1].every((v, i) => v === prg[i + 2]), 'and the 300 bytes of the program');
+  const bad = Uint16Array.from(P); bad[0x6A00 + 20 * 12 + 4] = 512; bad[0x6A00 + 20 * 12 + 5] = 352;      // one bit turned over in the first copy of the header
+  const B2 = q.recDecode(bad); ok(B2.length === 2 && B2[0].length === 192, 'a damaged first copy: the second copy is used');
+  // the unit: SENSE on PA4, and the tape moves only with a key down and the motor on
+  ok((q.pia1.inA & 0x10) === 0x10, 'no key down: SENSE is high'); q.insertTape(P, 't'); q.tapeKey('play'); ok((q.pia1.inA & 0x10) === 0 && !q.deck.moving, 'PLAY down: SENSE low, but the tape waits for the motor');
+  q.pia1.write(3, 0x34); ok(q.deck.moving, 'CB2 low: the motor runs and the tape moves'); q.pia1.write(3, 0x3C); ok(!q.deck.moving, 'CB2 high: it stops');
+  q.pia1.write(3, 0x34); q.pia1.write(1, 0x00); let falls = 0; const c0 = q.pia1.ca1; q.t += 2000 + 352 * 10 + 10; q.tapeRun(); ok(q.deck.pos === 10, 'after ten short pulses the tape is ten pulses on'); 
+  q.tapeKey(null); ok((q.pia1.inA & 0x10) === 0x10 && !q.deck.moving, 'STOP: SENSE high, tape still');
+  // a .tap file
+  const tap = Uint8Array.from([...'C64-TAPE-RAW'].map(c => c.charCodeAt(0)).concat([1, 0, 0, 0, 5, 0, 0, 0, 44, 64, 84, 0, 0x10, 0x27, 0]));
+  ok(Array.from(q.tapPulses(tap)).join() === '352,512,672,10000' && q.tapPulses(prg) === null, 'a .tap file: bytes are pulse lengths in eights of a cycle, 0 starts a three-byte length'); }
 console.log(fails ? fails + ' FAILED' : 'all passed'); process.exit(fails ? 1 : 0);
